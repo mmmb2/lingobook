@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دفتر لغتي</title>
+<meta name="description" content="Offline notebook for logging and reviewing what you learn in English.">
+<meta name="theme-color" content="#f4f6fb">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دفتر لغتي">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/reem-kufi-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Apply saved language and theme before first paint. */
+(function () {
+  try {
+    var l = localStorage.getItem('lb_lang') === 'en' ? 'en' : 'ar';
+    var d = document.documentElement;
+    d.lang = l; d.dir = l === 'ar' ? 'rtl' : 'ltr';
+    d.dataset.theme = localStorage.getItem('lb_theme') || 'auto';
+  } catch (e) {}
+})();
+</script>
+<style>
+/*@@CSS@@*/
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>This app needs JavaScript.</noscript>
+<script>
+/*@@JS@@*/
+</script>
+</body>
+</html>

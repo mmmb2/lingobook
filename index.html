@@ -1,0 +1,2213 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دفتر لغتي</title>
+<meta name="description" content="Offline notebook for logging and reviewing what you learn in English.">
+<meta name="theme-color" content="#f4f6fb">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دفتر لغتي">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/reem-kufi-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Apply saved language and theme before first paint. */
+(function () {
+  try {
+    var l = localStorage.getItem('lb_lang') === 'en' ? 'en' : 'ar';
+    var d = document.documentElement;
+    d.lang = l; d.dir = l === 'ar' ? 'rtl' : 'ltr';
+    d.dataset.theme = localStorage.getItem('lb_theme') || 'auto';
+  } catch (e) {}
+})();
+</script>
+<style>
+/* ============================================================
+   Lingo Book — blue-ink notebook. Cobalt ink, highlighter yellow,
+   margin red. Reem Kufi for display, IBM Plex Sans Arabic for text.
+   ============================================================ */
+@font-face{font-family:"Plex";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Plex";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plex";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Plex";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Kufi";font-weight:400 700;font-display:swap;src:url(fonts/reem-kufi-arabic-wght-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Kufi";font-weight:400 700;font-display:swap;src:url(fonts/reem-kufi-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --body:"Plex","Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",Tahoma,sans-serif;
+  --display:"Kufi","Plex","Segoe UI",system-ui,sans-serif;
+  --paper:#f3f5fb; --sheet:#ffffff; --field:#ffffff;
+  --ink:#141a33; --ink-2:#4a5478; --ink-3:#6f7899;
+  --accent:#2a3df0; --accent-ink:#2a3df0; --on-accent:#ffffff; --accent-soft:#e6eaff;
+  --mark:#ffe04a; --mark-hl:#ffe04a; --mark-text:#141a33;
+  --red:#d93a40; --red-btn:#d93a40; --red-soft:#fde8e9; --green:#12875a; --green-soft:#def5ea;
+  --rule:#d5dcee; --rule-2:#e8ecf7; --margin-line:#f0a9ac;
+  --shadow:0 1px 0 rgba(20,26,51,.05),0 10px 28px -14px rgba(20,26,51,.28);
+  --scrim:rgba(12,16,32,.52);
+  --r-s:8px; --r-m:12px; --r-l:20px;
+  --rail:248px;
+}
+:root[data-theme="dark"]{
+  --paper:#0c1020; --sheet:#151b31; --field:#10152a;
+  --ink:#e8ebf8; --ink-2:#aab3d6; --ink-3:#8c96bd;
+  --accent:#4f62ff; --accent-ink:#a3b0ff; --on-accent:#ffffff; --accent-soft:#1d2652;
+  --mark:#ffd83c; --mark-hl:rgba(255,214,60,.34); --mark-text:#141a33;
+  --red:#ff7a7f; --red-btn:#d93a40; --red-soft:#3a1a22; --green:#4fd1a0; --green-soft:#12342a;
+  --rule:#2a3358; --rule-2:#1c233f; --margin-line:#7d3b4a;
+  --shadow:0 1px 0 rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.7);
+  --scrim:rgba(3,5,12,.7);
+}
+@media (prefers-color-scheme:dark){
+:root[data-theme="auto"]{
+  --paper:#0c1020; --sheet:#151b31; --field:#10152a;
+  --ink:#e8ebf8; --ink-2:#aab3d6; --ink-3:#8c96bd;
+  --accent:#4f62ff; --accent-ink:#a3b0ff; --on-accent:#ffffff; --accent-soft:#1d2652;
+  --mark:#ffd83c; --mark-hl:rgba(255,214,60,.34); --mark-text:#141a33;
+  --red:#ff7a7f; --red-btn:#d93a40; --red-soft:#3a1a22; --green:#4fd1a0; --green-soft:#12342a;
+  --rule:#2a3358; --rule-2:#1c233f; --margin-line:#7d3b4a;
+  --shadow:0 1px 0 rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.7);
+  --scrim:rgba(3,5,12,.7);
+}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light dark}
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.7 var(--body);-webkit-font-smoothing:antialiased;min-height:100dvh}
+body.noscroll{overflow:hidden}
+[hidden]{display:none!important}
+a{color:var(--accent-ink)}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;line-height:1.3}
+h1,.brand,.f.big .f-text,.btn.lg{word-spacing:.24em}
+h2,h3,.sc-title,.sheet-title,.sec-t,.grade .g-name{font-family:var(--body);font-weight:600}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px;border-radius:6px}
+html[dir="rtl"] div[dir="auto"],html[dir="rtl"] li[dir="auto"]{text-align:right}
+html[dir="ltr"] div[dir="auto"],html[dir="ltr"] li[dir="auto"]{text-align:left}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.muted{color:var(--ink-3);font-size:14px}
+.ico{display:inline-flex;flex:none;line-height:0}
+[dir="rtl"] .ico svg.flip,[dir="rtl"] .more .ico{transform:scaleX(-1)}
+kbd{font:600 11px/1 var(--body);padding:3px 6px;border-radius:5px;background:rgba(127,127,127,.2);margin-inline-start:8px}
+
+/* ---------------- shell ---------------- */
+#app{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);min-height:100dvh}
+.rail{position:sticky;top:0;height:100dvh;padding:26px 18px 20px;border-inline-end:1px solid var(--rule);display:flex;flex-direction:column;gap:18px;background:var(--paper)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 22px/1 var(--display)}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--accent);position:relative;flex:none;overflow:hidden}
+.brand-mark::before{content:"";position:absolute;inset-inline:5px;top:9px;height:6px;background:var(--mark);border-radius:2px;transform:rotate(-8deg)}
+.brand-mark::after{content:"";position:absolute;inset-inline:5px;top:18px;height:2px;background:rgba(255,255,255,.75);border-radius:2px}
+.add-main{justify-content:flex-start}
+.rail-nav{display:flex;flex-direction:column;gap:4px}
+.rail-link{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r-m);text-decoration:none;color:var(--ink-2);font-weight:600;position:relative}
+.rail-link:hover{background:var(--rule-2);color:var(--ink)}
+.rail-link.active{background:var(--accent-soft);color:var(--accent-ink)}
+.badge{margin-inline-start:auto;background:var(--red-btn);color:#fff;border-radius:99px;font:600 12px/1 var(--body);padding:4px 7px;min-width:22px;text-align:center}
+.content{min-width:0}
+.topbar,.tabbar{display:none}
+main{padding:36px clamp(18px,4vw,56px) 80px;max-width:980px;margin-inline:auto}
+main:focus,main:focus-visible{outline:none}
+.page{display:flex;flex-direction:column;gap:22px}
+.page.narrow{max-width:680px}
+
+@media (max-width:899px){
+  #app{display:block}
+  .rail{display:none}
+  .topbar{display:flex;align-items:center;gap:6px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule-2)}
+  .topbar .brand{margin-inline-end:auto;font-size:20px}
+  .topbar .icon-btn.active{color:var(--accent-ink);background:var(--accent-soft)}
+  main{padding:20px 16px calc(110px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;grid-template-columns:1fr 1fr 74px 1fr 1fr;align-items:end;position:fixed;inset-inline:0;bottom:0;z-index:30;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--sheet);border-top:1px solid var(--rule)}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;text-decoration:none;color:var(--ink-3);font-size:12px;font-weight:600;line-height:1.2;position:relative;min-height:52px;justify-content:center;border-radius:var(--r-m)}
+  .tab.active{color:var(--accent-ink)}
+  .tab.active::after{content:"";position:absolute;bottom:2px;width:18px;height:4px;border-radius:2px;background:var(--mark)}
+  .tab .badge{position:absolute;top:2px;inset-inline-start:calc(50% + 6px);margin:0;padding:3px 5px;min-width:18px;font-size:11px}
+  .tab-add{justify-self:center;width:58px;height:58px;margin-top:-26px;border-radius:50%;border:4px solid var(--paper);background:var(--accent);color:var(--mark);display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(42,61,240,.6)}
+}
+
+/* ---------------- type + page head ---------------- */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(28px,5vw,38px);font-weight:700;letter-spacing:0}
+.sub{color:var(--ink-3);font-size:15px;margin-top:2px}
+.head-actions,.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+h2{font-size:20px}
+.crumb{display:inline-flex;align-items:center;gap:4px;color:var(--ink-3);text-decoration:none;font-weight:600;font-size:14px;align-self:flex-start}
+.crumb:hover{color:var(--accent-ink)}
+
+/* ---------------- buttons + controls ---------------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-m);border:1.5px solid transparent;background:var(--rule-2);color:var(--ink);font-weight:600;text-decoration:none;line-height:1;white-space:nowrap;transition:transform .12s,background .12s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;border-color:var(--rule);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink-3)}
+.btn.danger{background:var(--red-btn);color:#fff}
+.btn.danger-t{color:var(--red)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn.lg{min-height:56px;padding:0 26px;font-size:18px;font-family:var(--display)}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.file-btn{cursor:pointer}
+.icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:var(--r-m);border:0;background:transparent;color:var(--ink-2);text-decoration:none;flex:none}
+.icon-btn:hover{background:var(--rule-2);color:var(--ink)}
+.icon-btn[disabled]{opacity:.35;pointer-events:none}
+.icon-btn.speak{width:36px;height:36px;color:var(--accent-ink)}
+input[type=text],input[type=url],input[type=search],input[type=number],select,textarea{width:100%;min-height:46px;padding:10px 13px;border-radius:10px;border:1.5px solid var(--rule);background:var(--field);color:var(--ink);line-height:1.5}
+textarea{resize:vertical;min-height:84px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent-ink);box-shadow:0 0 0 3px var(--accent-soft)}
+select{appearance:none;-webkit-appearance:none;padding-inline-end:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237b84a8' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px;background-position:right 12px center}
+[dir="rtl"] select{background-position:left 12px center}
+input[type=file]{font-size:14px;max-width:100%}
+.in-num{width:96px}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;line-height:1.4}
+.chk input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:var(--r-m);background:var(--rule-2);flex-wrap:wrap}
+.seg button{border:0;background:transparent;min-height:38px;padding:0 14px;border-radius:9px;font-weight:600;color:var(--ink-2)}
+.seg button.on{background:var(--sheet);color:var(--accent-ink);box-shadow:0 1px 3px rgba(20,26,51,.18)}
+.chip{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 14px;border-radius:99px;border:1.5px solid var(--rule);background:transparent;font-weight:600;font-size:14px;color:var(--ink-2);line-height:1.2}
+button.chip:hover{border-color:var(--ink-3)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip.tag{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink);min-height:30px;padding:0 6px 0 12px;font-size:13px}
+[dir="rtl"] .chip.tag{padding:0 12px 0 6px}
+.chip.tag button{border:0;background:transparent;color:inherit;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;padding:0}
+.chip.tag.sm{min-height:24px;padding:0 10px;font-size:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.st{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:99px;line-height:1.6;white-space:nowrap}
+.st-due{background:var(--red-soft);color:var(--red)}
+.st-new{background:var(--accent-soft);color:var(--accent-ink)}
+.st-later{background:var(--green-soft);color:var(--green)}
+
+/* ---------------- notebook surfaces ---------------- */
+.ruled{background-color:var(--sheet);background-image:linear-gradient(var(--rule-2) 1px,transparent 1px),linear-gradient(90deg,var(--rule-2) 1px,transparent 1px);background-size:28px 28px;border:1px solid var(--rule);border-radius:var(--r-l);box-shadow:var(--shadow)}
+.mark{background:linear-gradient(transparent 56%,var(--mark-hl) 56%,var(--mark-hl) 94%,transparent 94%);padding:0 .14em;margin:0 -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:inherit}
+.today,.setup{padding:20px clamp(18px,4vw,32px) 24px;position:relative}
+.today::before,.setup::before{content:"";position:absolute;inset-block:0;inset-inline-start:clamp(10px,2.4vw,18px);width:2px;background:var(--margin-line);opacity:.8}
+.today>*,.setup>*{margin-inline-start:clamp(10px,2.4vw,18px)}
+.today h2,.setup h2{margin-bottom:6px}
+.ledger{display:flex;align-items:baseline;gap:10px;min-height:44px;padding-block:6px}
+.led-l{color:var(--ink-2);font-weight:600}
+.led-d{flex:1;border-bottom:2px dotted var(--rule);transform:translateY(-4px);min-width:16px}
+.led-v{font:700 26px/1 var(--display);color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.ledgers{display:flex;flex-direction:column}
+.today-cta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.banner{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--r-m);background:var(--mark);color:var(--mark-text)}
+.banner p{flex:1;font-weight:600;font-size:15px;line-height:1.5}
+.banner.warn{background:var(--red-soft);color:var(--red)}
+.banner .btn.primary{background:var(--mark-text);color:var(--mark)}
+.block{display:flex;flex-direction:column;gap:12px}
+.block-head{display:flex;align-items:baseline;justify-content:space-between}
+.more{display:inline-flex;align-items:center;gap:2px;text-decoration:none;font-weight:600;font-size:14px}
+
+/* list rows: the left margin of a notebook page holds the source */
+.list{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r-m);overflow:hidden;box-shadow:var(--shadow)}
+.row{display:grid;grid-template-columns:78px minmax(0,1fr) auto;align-items:stretch;border-bottom:1px solid var(--rule-2);cursor:pointer;min-height:64px}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--accent-soft)}
+.margin{border-inline-end:2px solid var(--margin-line);padding:10px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;min-width:0}
+.m-no{font:700 21px/1.1 var(--display);color:var(--accent-ink)}
+.m-src{color:color-mix(in srgb,var(--sc) 62%,var(--ink));font-size:11px;line-height:1.25;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.row-main{padding:12px 16px;min-width:0;display:flex;flex-direction:column;gap:2px;justify-content:center}
+.row-title{font:600 18px/1.4 var(--body);overflow-wrap:anywhere}
+.row-sub{color:var(--ink-2);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px}
+.kind{font-size:12.5px;color:var(--ink-3);font-weight:600}
+.row>.st{align-self:center;margin-inline-end:14px}
+.more-wrap{padding:14px;display:flex;justify-content:center}
+.search-box{position:relative;display:flex;align-items:center}
+.search-box .ico{position:absolute;inset-inline-start:14px;color:var(--ink-3);pointer-events:none}
+.search-box input{padding-inline-start:46px;min-height:52px;font-size:17px;border-radius:14px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.list-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-block:-4px}
+.list-bar select{width:auto;min-height:38px;padding-block:6px;font-size:14px}
+.empty{padding:36px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;border:2px dashed var(--rule);border-radius:var(--r-l);background:transparent}
+.empty h3{font-size:22px}
+.empty p{color:var(--ink-2);max-width:42ch}
+.empty-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.list .empty{border:0;border-radius:0}
+
+/* sources */
+.src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.src-card{display:flex;text-decoration:none;color:inherit;background:var(--sheet);border:1px solid var(--rule);border-radius:6px var(--r-m) var(--r-m) 6px;box-shadow:var(--shadow);overflow:hidden;min-height:112px}
+[dir="rtl"] .src-card{border-radius:var(--r-m) 6px 6px var(--r-m)}
+.src-card:hover{border-color:var(--sc)}
+.spine{width:14px;background:var(--sc);flex:none;position:relative}
+.spine::after{content:"";position:absolute;inset-inline:0;top:14px;height:7px;background:rgba(255,255,255,.55)}
+.spine.big{width:16px;border-radius:5px;align-self:stretch}
+.sc-body{padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.sc-title{font-size:19px;line-height:1.4;overflow-wrap:anywhere}
+.sc-kind{font-size:13px;color:var(--ink-3);font-weight:600}
+.sc-stats{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:8px;font-size:14px;color:var(--ink-2)}
+.src-chips{display:flex;gap:8px;flex-wrap:wrap}
+.src-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 6px;border-radius:99px;background:var(--sheet);border:1px solid var(--rule);text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;box-shadow:inset 6px 0 0 var(--sc)}
+[dir="rtl"] .src-chip{padding:0 6px 0 14px;box-shadow:inset -6px 0 0 var(--sc)}
+.src-chip .sc-n{margin-inline-start:6px}
+.sc-c{color:var(--ink-3)}
+.src-head{display:flex;gap:16px;align-items:stretch}
+.src-note{color:var(--ink-2);margin-top:6px;max-width:60ch;white-space:pre-wrap}
+.src-open{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-weight:600;font-size:14px}
+.lesson-h{font-size:18px}
+.src-head h1{font-size:clamp(24px,5.6vw,32px)}
+
+/* ---------------- review ---------------- */
+.setup{display:flex;flex-direction:column;gap:14px}
+.setup .seg{align-self:flex-start}
+.review{max-width:760px;margin-inline:auto;width:100%;min-height:calc(100dvh - 190px)}
+.rv-top{display:flex;align-items:center;gap:10px}
+.progress{flex:1;height:8px;border-radius:99px;background:var(--rule);overflow:hidden}
+.progress span{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+.rv-count{direction:ltr;unicode-bidi:isolate;font-weight:600;font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.rv-card{position:relative;min-height:290px;padding:22px 22px 28px;padding-inline-start:clamp(44px,9vw,76px);display:flex;flex-direction:column;gap:14px}
+.rv-card::before{content:"";position:absolute;inset-block:0;inset-inline-start:clamp(30px,6.5vw,56px);width:2px;background:var(--margin-line)}
+.rv-face{font-size:13px;font-weight:600;color:var(--ink-3)}
+.rv-front{display:flex;flex-direction:column;gap:12px}
+.rv-back hr{border:0;border-top:2px dashed var(--rule);margin:6px 0 16px}
+.rv-back{display:flex;flex-direction:column;gap:14px;animation:rise .2s ease-out}
+.cloze{font-size:clamp(21px,4.4vw,27px);line-height:1.9;overflow-wrap:anywhere}
+.blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent-ink);margin-inline:2px;text-align:center;color:var(--accent-ink);font-size:.7em;vertical-align:baseline}
+.blank:empty::after{content:"\00a0"}
+.rv-actions{display:flex;margin-top:4px}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grade{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px 10px;min-height:76px;border-radius:var(--r-m);border:1.5px solid var(--rule);background:var(--sheet);position:relative}
+.grade .g-name{font-weight:700;font-size:16px}
+.grade .g-int{font-size:12.5px;color:var(--ink-3)}
+.grade kbd{position:absolute;top:5px;inset-inline-end:5px;margin:0;font-size:10px;opacity:.7}
+.g-again{border-color:var(--red);color:var(--red)}
+.g-good{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.g-good .g-int{color:rgba(255,255,255,.85)}
+.g-easy{border-color:var(--green);color:var(--green)}
+.grade:active{transform:translateY(1px)}
+.row-btns{margin-top:18px}
+@media (max-width:560px){.grades{grid-template-columns:1fr 1fr}.grade{min-height:68px}.grade kbd{display:none}}
+
+/* field display */
+.f{display:flex;flex-direction:column;gap:2px}
+.f-label{font-size:13px;font-weight:600;color:var(--ink-3)}
+.f-body{display:flex;align-items:flex-start;gap:6px}
+.f-text{overflow-wrap:anywhere;flex:0 1 auto;min-width:0;font-size:17px;line-height:1.7}
+.f-text.long{white-space:pre-wrap}
+.f.big .f-text{font:600 clamp(30px,7vw,44px)/1.35 var(--display)}
+.f.big .f-body{align-items:center}
+.f-list{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:2px;font-size:17px}
+.f-link{overflow-wrap:anywhere;font-weight:600}
+.f-img{max-width:100%;max-height:320px;border-radius:var(--r-m);border:1px solid var(--rule)}
+
+/* ---------------- modal ---------------- */
+.scrim{position:fixed;inset:0;z-index:100;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.sheet{background:var(--sheet);color:var(--ink);width:min(680px,100%);max-height:94dvh;display:flex;flex-direction:column;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:rise .22s ease-out;overflow:hidden}
+.sheet.tall{height:min(94dvh,880px)}
+.sheet.small{width:min(440px,100%)}
+@media (min-width:700px){.scrim{align-items:center;padding:24px}.sheet{border-radius:22px}.sheet.tall{height:min(88dvh,860px)}}
+.sheet-head{display:flex;align-items:center;gap:8px;padding:10px 10px 8px 20px;padding-inline:20px 10px;border-bottom:1px solid var(--rule-2)}
+.sheet-title{flex:1;font-size:20px}
+.sheet-body{padding:18px 20px 22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px;overscroll-behavior:contain}
+.sheet-body>*{flex:none}
+.sheet-foot{display:flex;gap:10px;justify-content:flex-end;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--rule-2);background:var(--sheet)}
+.sheet-foot.spread{justify-content:space-between}
+.dlg{padding:24px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.dlg-body{color:var(--ink-2);overflow-wrap:anywhere}
+.dlg-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}
+.view .f.big{margin-bottom:4px}
+.src-list,.state-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.src-list li,.state-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dotted var(--rule);min-height:44px}
+.src-list li:last-child,.state-list li:last-child{border-bottom:0}
+
+/* forms */
+.form{gap:14px}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld-l{font-weight:600;font-size:14px;color:var(--ink-2);display:flex;align-items:center;gap:4px;min-height:24px}
+.fld.req .lbl::after{content:" *";color:var(--red)}
+.fld-h{font-size:13px;color:var(--ink-3);line-height:1.5}
+.sec-t{font-size:16px;line-height:1.3;margin-top:6px;padding-top:12px;border-top:1px solid var(--rule-2)}
+.tpl-bar{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;margin-inline:-20px;padding-inline:20px}
+.tpl-bar .chip{flex:none}
+.ed-fields{display:flex;flex-direction:column;gap:14px}
+.src-row{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:var(--r-m);background:var(--rule-2);margin-bottom:8px}
+.src-main{display:grid;grid-template-columns:minmax(0,1fr) 78px 78px 44px;gap:6px;align-items:center}
+.in-s,.in-link{min-height:42px;padding:8px 10px;font-size:15px}
+@media (max-width:480px){.src-main{grid-template-columns:1fr 1fr 44px}.src-main select{grid-column:1/-1}}
+.tags-in{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border:1.5px solid var(--rule);border-radius:10px;background:var(--field);min-height:48px}
+.tags-in:focus-within{border-color:var(--accent-ink);box-shadow:0 0 0 3px var(--accent-soft)}
+.tags-in input{border:0;box-shadow:none!important;flex:1;min-width:120px;min-height:34px;padding:4px 6px;background:transparent}
+.img-prev{display:flex;gap:10px;align-items:flex-end;margin-top:8px}
+.img-prev img{max-height:120px;max-width:60%;border-radius:8px;border:1px solid var(--rule)}
+
+/* template editor */
+.tf-row{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:var(--r-m);background:var(--rule-2)}
+.tf-main{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:8px}
+.tf-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tf-btns{display:inline-flex}
+.face-card{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:var(--r-m);border:1.5px solid var(--rule)}
+.face-top{display:grid;grid-template-columns:minmax(0,1fr) 150px 44px;gap:8px;align-items:center}
+.face-sec{display:flex;flex-direction:column;gap:4px}
+.chks{display:flex;flex-wrap:wrap;gap:6px 16px}
+@media (max-width:480px){.tf-main,.face-top{grid-template-columns:1fr 44px}.tf-main select{grid-column:1/-1}.face-top select{grid-column:1/2}}
+.tpl-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.tpl-card{display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r-m);box-shadow:var(--shadow)}
+.tpl-card h3{font-size:20px}
+.tpl-info{display:flex;flex-direction:column;gap:2px;flex:1}
+.tpl-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+/* settings */
+.set{display:flex;flex-direction:column;gap:12px;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+.set:last-of-type{border-bottom:0}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;min-height:48px}
+.set-l{display:flex;flex-direction:column;font-weight:600;max-width:34ch}
+.set-p{color:var(--ink-2)}
+.foot{text-align:center;margin-top:8px}
+
+/* toast */
+#toasts{position:fixed;inset-inline:0;top:calc(12px + env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;gap:8px;z-index:200;pointer-events:none;padding-inline:16px}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;box-shadow:0 10px 30px -8px rgba(0,0,0,.4);animation:rise .2s ease-out;max-width:min(92vw,460px)}
+.toast-act{border:0;background:transparent;color:var(--mark);font-weight:700;padding:4px 6px}
+
+@keyframes rise{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>This app needs JavaScript.</noscript>
+<script>
+'use strict';
+/* ============================================================
+   Lingo Book — core: utils, i18n, storage, state, spaced repetition
+   ============================================================ */
+
+const APP_NAME = { ar: 'دفتر لغتي', en: 'Lingo Book' };
+const DAY = 86400000;
+const SCHEMA = 1;
+
+const $ = (s, r = document) => r.querySelector(s);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const now = () => Date.now();
+
+function dayStart(ts = Date.now()) { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); }
+function dayKey(ts = Date.now()) {
+  const d = new Date(ts);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+/* Normalise text for searching / duplicate detection (Arabic + Latin). */
+function norm(s) {
+  return String(s == null ? '' : s).toLowerCase()
+    .replace(/[ً-ٰٟـ]/g, '')
+    .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/\s+/g, ' ').trim();
+}
+const isHttp = (u) => /^https?:\/\//i.test(String(u || '').trim());
+
+/* ---------------- i18n ---------------- */
+let LANG = 'ar';
+const I18N = { ar: {}, en: {} };
+function t(k, v) {
+  let s = I18N[LANG][k];
+  if (s == null) s = I18N.en[k];
+  if (s == null) s = k;
+  if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]);
+  return s;
+}
+/* A label may be a plain string or {ar, en}. */
+function L(x) { return x && typeof x === 'object' ? (x[LANG] || x.en || x.ar || '') : (x || ''); }
+function fmtDate(ts, opts) {
+  try {
+    return new Intl.DateTimeFormat(LANG === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', opts || { day: 'numeric', month: 'short' }).format(new Date(ts));
+  } catch (e) { return new Date(ts).toLocaleDateString(); }
+}
+function relDay(ts) {
+  const d = Math.round((dayStart() - dayStart(ts)) / DAY);
+  if (d <= 0) return t('today');
+  if (d === 1) return t('yesterday');
+  return t('days_ago', { n: d });
+}
+
+/* ---------------- Storage (IndexedDB, with in-memory fallback) ---------------- */
+const DB = {
+  db: null,
+  mem: false,
+  memStore: { entries: new Map(), templates: new Map(), courses: new Map(), meta: new Map(), log: new Map() },
+  keyOf: { entries: 'id', templates: 'id', courses: 'id', meta: 'key', log: 'date' },
+  open() {
+    return new Promise((resolve) => {
+      if (!('indexedDB' in window)) { this.mem = true; return resolve(); }
+      let req;
+      try { req = indexedDB.open('lingobook', 1); } catch (e) { this.mem = true; return resolve(); }
+      req.onupgradeneeded = () => {
+        const d = req.result;
+        ['entries', 'templates', 'courses'].forEach((n) => d.createObjectStore(n, { keyPath: 'id' }));
+        d.createObjectStore('meta', { keyPath: 'key' });
+        d.createObjectStore('log', { keyPath: 'date' });
+      };
+      req.onsuccess = () => { this.db = req.result; this.db.onversionchange = () => this.db.close(); resolve(); };
+      req.onerror = () => { this.mem = true; resolve(); };
+      req.onblocked = () => { this.mem = true; resolve(); };
+    });
+  },
+  tx(store, mode, fn) {
+    return new Promise((resolve, reject) => {
+      const tx = this.db.transaction(store, mode);
+      const st = tx.objectStore(store);
+      let out;
+      try { out = fn(st); } catch (e) { reject(e); return; }
+      tx.oncomplete = () => resolve(out && 'result' in out ? out.result : undefined);
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
+  },
+  async all(store) {
+    if (this.mem) return [...this.memStore[store].values()];
+    return this.tx(store, 'readonly', (s) => s.getAll());
+  },
+  async put(store, obj) {
+    if (this.mem) { this.memStore[store].set(obj[this.keyOf[store]], obj); return; }
+    return this.tx(store, 'readwrite', (s) => { s.put(obj); });
+  },
+  async putMany(store, list) {
+    if (this.mem) { list.forEach((o) => this.memStore[store].set(o[this.keyOf[store]], o)); return; }
+    return this.tx(store, 'readwrite', (s) => { list.forEach((o) => s.put(o)); });
+  },
+  async del(store, id) {
+    if (this.mem) { this.memStore[store].delete(id); return; }
+    return this.tx(store, 'readwrite', (s) => { s.delete(id); });
+  },
+  async clear(store) {
+    if (this.mem) { this.memStore[store].clear(); return; }
+    return this.tx(store, 'readwrite', (s) => { s.clear(); });
+  },
+};
+
+/* ---------------- State ---------------- */
+const S = { entries: [], templates: [], courses: [], meta: {}, log: {} };
+const idx = { tpl: {}, course: {}, entry: {} };
+
+function reindex() {
+  idx.tpl = Object.fromEntries(S.templates.map((x) => [x.id, x]));
+  idx.course = Object.fromEntries(S.courses.map((x) => [x.id, x]));
+  idx.entry = Object.fromEntries(S.entries.map((x) => [x.id, x]));
+}
+async function loadAll() {
+  S.entries = await DB.all('entries');
+  S.templates = await DB.all('templates');
+  S.courses = await DB.all('courses');
+  const metaRows = await DB.all('meta');
+  S.meta = Object.fromEntries(metaRows.map((r) => [r.key, r.value]));
+  const logRows = await DB.all('log');
+  S.log = Object.fromEntries(logRows.map((r) => [r.date, r.count]));
+  S.templates.sort((a, b) => (a.order || 0) - (b.order || 0));
+  reindex();
+}
+function setMeta(k, v) { S.meta[k] = v; return DB.put('meta', { key: k, value: v }); }
+
+async function saveEntry(e) {
+  e.updated = now();
+  const i = S.entries.findIndex((x) => x.id === e.id);
+  if (i >= 0) S.entries[i] = e; else S.entries.push(e);
+  idx.entry[e.id] = e;
+  searchCache.delete(e.id);
+  await DB.put('entries', e);
+}
+async function removeEntry(id) {
+  S.entries = S.entries.filter((x) => x.id !== id);
+  delete idx.entry[id];
+  searchCache.delete(id);
+  await DB.del('entries', id);
+}
+async function saveTemplate(tp) {
+  const i = S.templates.findIndex((x) => x.id === tp.id);
+  if (i >= 0) S.templates[i] = tp; else S.templates.push(tp);
+  S.templates.sort((a, b) => (a.order || 0) - (b.order || 0));
+  reindex();
+  await DB.put('templates', tp);
+}
+async function removeTemplate(id) {
+  const gone = S.entries.filter((e) => e.tpl === id).map((e) => e.id);
+  for (const gid of gone) await DB.del('entries', gid);
+  S.entries = S.entries.filter((e) => e.tpl !== id);
+  S.templates = S.templates.filter((x) => x.id !== id);
+  reindex();
+  await DB.del('templates', id);
+}
+async function saveCourse(c) {
+  const i = S.courses.findIndex((x) => x.id === c.id);
+  if (i >= 0) S.courses[i] = c; else S.courses.push(c);
+  reindex();
+  await DB.put('courses', c);
+}
+async function removeCourse(id) {
+  S.courses = S.courses.filter((x) => x.id !== id);
+  reindex();
+  await DB.del('courses', id);
+}
+
+/* ---------------- Built-in templates ---------------- */
+function defaultTemplates() {
+  return [
+    {
+      id: 'tpl-word', order: 1, builtin: true,
+      name: { ar: 'كلمة', en: 'Word' },
+      fields: [
+        { key: 'word', label: { ar: 'الكلمة', en: 'Word' }, type: 'text', speak: true },
+        { key: 'meaning', label: { ar: 'المعنى', en: 'Meaning' }, type: 'text' },
+        { key: 'example', label: { ar: 'مثال', en: 'Example' }, type: 'long', speak: true },
+        { key: 'note', label: { ar: 'ملاحظة', en: 'Note' }, type: 'long' },
+      ],
+      faces: [
+        { id: 'en-ar', name: { ar: 'إنجليزي ← عربي', en: 'English to Arabic' }, kind: 'basic', front: ['word'], back: ['meaning', 'example'] },
+        { id: 'ar-en', name: { ar: 'عربي ← إنجليزي', en: 'Arabic to English' }, kind: 'basic', front: ['meaning'], back: ['word', 'example'] },
+      ],
+    },
+    {
+      id: 'tpl-phrase', order: 2, builtin: true,
+      name: { ar: 'عبارة أو تعبير', en: 'Phrase or idiom' },
+      fields: [
+        { key: 'phrase', label: { ar: 'العبارة', en: 'Phrase' }, type: 'text', speak: true },
+        { key: 'meaning', label: { ar: 'المعنى', en: 'Meaning' }, type: 'text' },
+        { key: 'example', label: { ar: 'مثال', en: 'Example' }, type: 'long', speak: true },
+      ],
+      faces: [
+        { id: 'p-m', name: { ar: 'العبارة ← المعنى', en: 'Phrase to meaning' }, kind: 'basic', front: ['phrase'], back: ['meaning', 'example'] },
+      ],
+    },
+    {
+      id: 'tpl-phrasal', order: 3, builtin: true,
+      name: { ar: 'Phrasal verb', en: 'Phrasal verb' },
+      fields: [
+        { key: 'verb', label: { ar: 'الفعل', en: 'Verb' }, type: 'text', speak: true },
+        { key: 'meaning', label: { ar: 'المعنى', en: 'Meaning' }, type: 'text' },
+        { key: 'example', label: { ar: 'مثال', en: 'Example' }, type: 'long', speak: true },
+      ],
+      faces: [
+        { id: 'v-m', name: { ar: 'الفعل ← المعنى', en: 'Verb to meaning' }, kind: 'basic', front: ['verb'], back: ['meaning', 'example'] },
+      ],
+    },
+    {
+      id: 'tpl-grammar', order: 4, builtin: true,
+      name: { ar: 'قاعدة', en: 'Grammar rule' },
+      fields: [
+        { key: 'title', label: { ar: 'اسم القاعدة', en: 'Rule name' }, type: 'text' },
+        { key: 'rule', label: { ar: 'الشرح', en: 'Explanation' }, type: 'long' },
+        { key: 'examples', label: { ar: 'أمثلة', en: 'Examples' }, type: 'list', speak: true },
+        { key: 'practice', label: { ar: 'جملة للتدريب', en: 'Practice sentence' }, type: 'long', hint: { ar: 'اكتب الجملة وحط الجزء المخفي بين {{ }}', en: 'Write the sentence and put the hidden part inside {{ }}' } },
+      ],
+      faces: [
+        { id: 'g-rule', name: { ar: 'اسم القاعدة ← الشرح', en: 'Rule name to explanation' }, kind: 'basic', front: ['title'], back: ['rule', 'examples'] },
+        { id: 'g-cloze', name: { ar: 'أكمل الفراغ', en: 'Fill the gap' }, kind: 'cloze', cloze: 'practice', back: ['title', 'rule'] },
+      ],
+    },
+    {
+      id: 'tpl-note', order: 5, builtin: true,
+      name: { ar: 'ملاحظة حرة', en: 'Free note' },
+      fields: [
+        { key: 'title', label: { ar: 'العنوان', en: 'Title' }, type: 'text' },
+        { key: 'body', label: { ar: 'النص', en: 'Text' }, type: 'long' },
+      ],
+      faces: [],
+    },
+  ];
+}
+async function seedIfNeeded() {
+  if (S.meta.seeded) return;
+  if (S.templates.length === 0) {
+    const list = defaultTemplates();
+    await DB.putMany('templates', list);
+    S.templates = list;
+    reindex();
+  }
+  await setMeta('seeded', 1);
+}
+
+/* ---------------- Search ---------------- */
+const searchCache = new Map();
+function searchText(e) {
+  const c = searchCache.get(e.id);
+  if (c && c.u === e.updated) return c.s;
+  const parts = Object.values(e.f || {}).filter((v) => typeof v === 'string' && !v.startsWith('data:'));
+  (e.tags || []).forEach((x) => parts.push(x));
+  (e.sources || []).forEach((s) => { const co = idx.course[s.course]; if (co) parts.push(co.name); if (s.lesson) parts.push('lesson ' + s.lesson); });
+  const s = norm(parts.join(' \n '));
+  searchCache.set(e.id, { u: e.updated, s });
+  return s;
+}
+
+/* ---------------- Spaced repetition (Leitner boxes) ---------------- */
+const BOX_DAYS = [0, 1, 3, 7, 14, 30, 60, 120];
+const GRADES = ['again', 'hard', 'good', 'easy'];
+
+function facesOf(tpl) { return (tpl.faces || []).filter((f) => f.on !== false); }
+function hasVal(e, k) { return String((e.f || {})[k] == null ? '' : e.f[k]).trim().length > 0; }
+function cardAvailable(e, face) {
+  if (face.kind === 'cloze') return hasVal(e, face.cloze) && /\{\{[^}]+\}\}/.test(e.f[face.cloze]);
+  return (face.front || []).some((k) => hasVal(e, k)) && (face.back || []).some((k) => hasVal(e, k));
+}
+function cardsOfEntry(e) {
+  const tpl = idx.tpl[e.tpl];
+  if (!tpl) return [];
+  return facesOf(tpl).filter((f) => cardAvailable(e, f)).map((face) => ({ e, tpl, face, st: (e.srs || {})[face.id] || null }));
+}
+function allCards() { const out = []; for (const e of S.entries) out.push(...cardsOfEntry(e)); return out; }
+function isDue(st) { return !!st && st.due < dayStart() + DAY; }
+function cardState(c) { return !c.st ? 'new' : (isDue(c.st) ? 'due' : 'later'); }
+function nextBox(st, grade) {
+  const box = st ? st.box : 0;
+  if (grade === 'again') return 1;
+  if (grade === 'hard') return Math.max(1, box);
+  if (grade === 'good') return Math.min(7, box + 1);
+  return Math.min(7, box + (box === 0 ? 3 : 2));
+}
+function nextDays(st, grade) { return BOX_DAYS[nextBox(st, grade)]; }
+async function applyGrade(card, grade) {
+  const e = card.e;
+  const box = nextBox(card.st, grade);
+  const prev = card.st || { reps: 0, lapses: 0 };
+  const st = {
+    box,
+    due: dayStart() + BOX_DAYS[box] * DAY,
+    last: now(),
+    reps: (prev.reps || 0) + 1,
+    lapses: (prev.lapses || 0) + (grade === 'again' ? 1 : 0),
+  };
+  e.srs = e.srs || {};
+  e.srs[card.face.id] = st;
+  card.st = st;
+  await saveEntry(e);
+  const k = dayKey();
+  S.log[k] = (S.log[k] || 0) + 1;
+  await DB.put('log', { date: k, count: S.log[k] });
+}
+function streak() {
+  let n = 0;
+  let d = dayStart();
+  if (!S.log[dayKey(d)]) d -= DAY;
+  while (S.log[dayKey(d)]) { n++; d -= DAY; }
+  return n;
+}
+
+/* ---------------- Sources (courses etc.) ---------------- */
+function parseTime(s) {
+  if (s == null || String(s).trim() === '') return null;
+  const p = String(s).trim().split(':').map((x) => Number(x));
+  if (p.some((x) => !isFinite(x) || x < 0)) return null;
+  if (p.length === 1) return p[0] * 60;
+  if (p.length === 2) return p[0] * 60 + p[1];
+  if (p.length === 3) return p[0] * 3600 + p[1] * 60 + p[2];
+  return null;
+}
+function withTime(url, time) {
+  if (!isHttp(url)) return '';
+  const secs = parseTime(time);
+  if (secs == null) return url;
+  try {
+    const u = new URL(url);
+    if (/(^|\.)youtu\.be$/.test(u.hostname)) { u.searchParams.set('t', String(secs)); return u.toString(); }
+    if (/(^|\.)youtube\.com$/.test(u.hostname)) { u.searchParams.set('t', secs + 's'); return u.toString(); }
+  } catch (e) { /* keep url */ }
+  return url;
+}
+function sourceLink(src) {
+  const co = idx.course[src.course];
+  const base = isHttp(src.link) ? src.link : (co && isHttp(co.link) ? co.link : '');
+  return base ? withTime(base, src.time) : '';
+}
+function sourceLabel(src) {
+  const co = idx.course[src.course];
+  const name = co ? co.name : (src.course ? t('deleted_source') : '');
+  const parts = [];
+  if (name) parts.push(name);
+  if (src.lesson !== '' && src.lesson != null) parts.push(t('lesson') + ' ' + src.lesson);
+  if (src.time) parts.push(src.time);
+  return parts.join(' - ');
+}
+function lessonSort(a, b) {
+  const na = parseFloat(a), nb = parseFloat(b);
+  if (isFinite(na) && isFinite(nb) && na !== nb) return na - nb;
+  return String(a).localeCompare(String(b), undefined, { numeric: true });
+}
+function allTags() {
+  const m = new Map();
+  S.entries.forEach((e) => (e.tags || []).forEach((x) => m.set(x, (m.get(x) || 0) + 1)));
+  return [...m.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+}
+function primaryText(e) {
+  const tpl = idx.tpl[e.tpl];
+  if (!tpl || !tpl.fields.length) return '';
+  const v = String(e.f[tpl.fields[0].key] || '').trim();
+  return v.split('\n')[0];
+}
+function entriesOfCourse(id) { return S.entries.filter((e) => (e.sources || []).some((s) => s.course === id)); }
+
+/* ---------------- Backup (export / import) ---------------- */
+function buildExport() {
+  return {
+    app: 'lingobook', schema: SCHEMA, exportedAt: new Date().toISOString(),
+    entries: S.entries, templates: S.templates, courses: S.courses,
+    log: Object.entries(S.log).map(([date, count]) => ({ date, count })),
+    prefs: { lang: S.meta.lang, theme: S.meta.theme, voice: S.meta.voice, newPerSession: S.meta.newPerSession },
+  };
+}
+function validateImport(d) {
+  if (!d || typeof d !== 'object' || d.app !== 'lingobook') return false;
+  return Array.isArray(d.entries) && Array.isArray(d.templates) && Array.isArray(d.courses);
+}
+async function applyImport(d, mode) {
+  if (mode === 'replace') {
+    for (const s of ['entries', 'templates', 'courses', 'log']) await DB.clear(s);
+    S.entries = []; S.templates = []; S.courses = []; S.log = {};
+  }
+  const mergeList = async (store, cur, inc) => {
+    const map = new Map(cur.map((x) => [x.id, x]));
+    const put = [];
+    for (const o of inc) {
+      if (!o || !o.id) continue;
+      const ex = map.get(o.id);
+      if (!ex || (o.updated || 0) >= (ex.updated || 0)) { map.set(o.id, o); put.push(o); }
+    }
+    await DB.putMany(store, put);
+    return [...map.values()];
+  };
+  S.templates = await mergeList('templates', S.templates, d.templates);
+  S.courses = await mergeList('courses', S.courses, d.courses);
+  S.entries = await mergeList('entries', S.entries, d.entries);
+  const logPut = [];
+  (d.log || []).forEach((r) => {
+    if (!r || !r.date) return;
+    const c = Math.max(S.log[r.date] || 0, r.count || 0);
+    S.log[r.date] = c; logPut.push({ date: r.date, count: c });
+  });
+  await DB.putMany('log', logPut);
+  if (mode === 'replace' && d.prefs) {
+    for (const k of Object.keys(d.prefs)) if (d.prefs[k] != null) await setMeta(k, d.prefs[k]);
+  }
+  await setMeta('seeded', 1);
+  S.templates.sort((a, b) => (a.order || 0) - (b.order || 0));
+  reindex();
+  searchCache.clear();
+}
+
+'use strict';
+/* ============================================================
+   Strings: Arabic (default) and English
+   ============================================================ */
+Object.assign(I18N.ar, {
+  menu: 'القائمة', nav_home: 'اليوم', nav_library: 'المكتبة', nav_sources: 'المصادر', nav_review: 'المراجعة', nav_templates: 'القوالب', nav_settings: 'الإعدادات',
+  ok: 'تمام', cancel: 'إلغاء', close: 'إغلاق', continue: 'كمل', save: 'حفظ', saved: 'اتحفظ', delete: 'حذف', deleted: 'اتحذف', edit: 'تعديل', remove: 'شيل', duplicate: 'نسخ',
+  copy_suffix: '(نسخة)', merged: 'اتضاف المصدر للإدخال الموجود', name: 'الاسم', note: 'ملاحظة', time: 'الدقيقة', today: 'النهاردة', yesterday: 'امبارح', days_ago: 'من {n} يوم',
+  one_day: '1 يوم', n_days: '{n} يوم', entries: 'الإدخالات', cards: 'الكروت', results: 'النتائج', blank: 'جزء مخفي', listen: 'استمع',
+
+  add_entry: 'إضافة', edit_entry: 'تعديل الإدخال', add_first: 'أضف أول إدخال', add_source_first: 'أضف كورس أو مصدر', add_here: 'أضف هنا', save_add_another: 'حفظ وإضافة تاني',
+  err_required: 'اكتب «{f}» الأول', err_name: 'اكتب الاسم', err_link: 'الرابط لازم يبدأ بـ http أو https', err_time: 'اكتب الوقت بالشكل ده 12:30', err_image: 'مقدرتش أقرأ الصورة', err_fields: 'لازم يكون فيه حقل واحد على الأقل',
+  err_import: 'الملف ده مش نسخة احتياطية من التطبيق',
+  discard_q: 'تتجاهل اللي كتبته؟', discard_b: 'فيه تغييرات متحفظتش.', discard: 'تجاهل', delete_entry_q: 'تحذف الإدخال ده؟',
+  dup_title: 'الإدخال ده موجود قبل كده', dup_body: '«{x}» مسجل قبل كده. تحب تضيف المصدر الجديد على الإدخال القديم ولا تحفظه كإدخال منفصل؟', dup_merge: 'أضف المصدر للقديم', dup_new: 'احفظه منفصل',
+  list_hint: 'عنصر في كل سطر', source: 'المصدر', sources: 'المصادر', no_source: 'من غير مصدر', new_source_opt: '+ مصدر جديد', add_source: 'إضافة مصدر', lesson: 'الحلقة', lesson_link: 'رابط الحلقة', lesson_link_ph: 'رابط الحلقة (اختياري)',
+  tags: 'التاجز', tags_ph: 'اكتب تاج واضغط Enter', deleted_source: 'مصدر محذوف', open_link: 'افتح الرابط',
+  review_state: 'حالة المراجعة', st_new: 'جديد', st_due: 'مستحق', st_next: 'الجاية {d}',
+
+  today_page: 'صفحة النهاردة', due_today: 'مستحق للمراجعة', new_cards: 'كروت جديدة', streak: 'أيام متتالية', not_due: 'لسه ميعادها', start_review: 'ابدأ المراجعة', all_caught_up: 'خلصت كل المستحق النهاردة.',
+  recent: 'آخر المضاف', see_all: 'الكل', empty_home_t: 'الدفتر فاضي', empty_home_b: 'سجل أول كلمة أو قاعدة سمعتها النهاردة. وتقدر تضيف الكورس اللي بتذاكر منه الأول.',
+  backup_never: 'لسه معملتش نسخة احتياطية. بياناتك على الجهاز ده بس.', backup_old: 'مرّ أكتر من أسبوع على آخر نسخة احتياطية.', backup_now: 'احفظ نسخة', mem_warn: 'التخزين مش شغال في المتصفح ده. اللي تسجله هيضيع لما تقفل الصفحة.',
+
+  empty_lib_t: 'المكتبة فاضية', empty_lib_b: 'كل اللي بتسجله هيظهر هنا وتقدر تدور فيه وتفلتره.', search: 'بحث', search_ph: 'دور في الكلمات والمعاني والتاجز', f_type: 'كل الأنواع', f_status: 'كل الحالات',
+  sort: 'الترتيب', sort_new: 'الأحدث', sort_old: 'الأقدم', sort_az: 'أبجدي', no_results: 'مفيش نتايج', no_results_b: 'جرب كلمة تانية أو شيل بعض الفلاتر.', show_more: 'اعرض أكتر',
+
+  sources_sub: 'الكورسات والكتب والمسلسلات اللي بتتعلم منها', new_source: 'مصدر جديد', edit_source: 'تعديل المصدر', empty_src_t: 'مفيش مصادر لسه', empty_src_b: 'أضف الكورس اللي بتسمعه (زي كورس على يوتيوب) وسجل تحته كل حلقة.',
+  source_name_ph: 'مثلا: كورس قواعد المستوى الأول', kind: 'النوع', kind_course: 'كورس', kind_book: 'كتاب', kind_video: 'فيديوهات', kind_show: 'مسلسل أو فيلم', kind_chat: 'محادثة', kind_other: 'أخرى',
+  main_link: 'الرابط الأساسي', main_link_h: 'لو يوتيوب، الدقيقة اللي تكتبها في الإدخال بتفتح الفيديو عندها.', open_source: 'افتح المصدر', review_this: 'راجع المصدر ده', no_source_count: 'إدخالات من غير مصدر',
+  no_lesson: 'من غير رقم حلقة', empty_src_entries: 'مفيش إدخالات في المصدر ده لسه.', not_found: 'مش لاقيه', delete_source_q: 'تحذف المصدر ده؟', delete_source_b: 'الإدخالات هتفضل موجودة، بس هيتشال اسم المصدر منها.',
+
+  review_sub: 'راجع الكروت المستحقة', what_to_review: 'عايز تراجع إيه؟', scope_all: 'الكل', scope_source: 'مصدر', scope_tag: 'تاج', scope_tpl: 'نوع', scope_none: 'مفيش خيارات هنا لسه.', include_later: 'ضم الكروت اللي لسه ميعادها',
+  empty_rev_t: 'مفيش كروت للمراجعة', empty_rev_b: 'الكلمات والقواعد اللي بتسجلها بتتحول لكروت تلقائي.', nothing_to_review: 'مفيش حاجة للمراجعة دلوقتي', end_session: 'إنهاء الجلسة', show_answer: 'اعرض الإجابة',
+  g_again: 'مش فاكر', g_hard: 'صعب', g_good: 'كويس', g_easy: 'سهل', session_done: 'خلصت الجلسة', reviewed: 'اتراجع', review_more: 'كمل مراجعة',
+
+  templates_sub: 'عرّف أي نوع من اللي بتتعلمه بالحقول اللي تناسبه', new_template: 'قالب جديد', edit_template: 'تعديل القالب', delete_tpl_q: 'تحذف القالب ده؟', delete_tpl_b: 'هيتحذف معاه {n} إدخال.',
+  restore_builtin: 'رجّع القوالب الجاهزة', tpl_name: 'اسم القالب', tpl_name_ph: 'مثلا: نطق أو Collocation', tpl_first_default: 'العنوان', tpl_fields: 'الحقول', tpl_fields_h: 'أول حقل هو العنوان وهو الوحيد الإجباري.',
+  field_name: 'اسم الحقل', field_type: 'نوع الحقل', field_speak: 'زرار نطق', add_field: 'إضافة حقل', move_up: 'فوق', move_down: 'تحت',
+  ft_text: 'سطر قصير', ft_long: 'نص طويل', ft_list: 'قايمة', ft_link: 'رابط', ft_image: 'صورة',
+  tpl_faces: 'كروت المراجعة', tpl_faces_h: 'كل كارت له وش وضهر. من غير كروت، القالب بيبقى للتسجيل بس.', add_face: 'إضافة كارت', face_name: 'اسم الكارت', face_kind: 'نوع الكارت', face_basic: 'وش وضهر', face_cloze: 'أكمل الفراغ',
+  face_front: 'الوش', face_back: 'الضهر', face_extra: 'يظهر مع الإجابة', face_cloze_field: 'الحقل اللي فيه الجملة', faces_dropped: 'اتحفظ. اتشال {n} كارت ناقص.',
+
+  set_look: 'الشكل واللغة', language: 'اللغة', theme: 'المظهر', theme_auto: 'تلقائي', theme_light: 'فاتح', theme_dark: 'داكن', voice: 'نطق الإنجليزي', voice_h: 'بيعتمد على الأصوات المثبتة في جهازك.', no_voice: 'مفيش صوت إنجليزي متاح على الجهاز ده',
+  set_review: 'المراجعة', new_per_session: 'كروت جديدة في الجلسة', new_per_session_h: 'الحد الأقصى للكروت الجديدة في كل جلسة.',
+  set_data: 'البيانات والنسخ الاحتياطي', data_local: 'بياناتك محفوظة على الجهاز ده بس. احفظ نسخة بشكل دوري وانقلها للجهاز التاني من نفس الزرارين.',
+  storage_mem: 'التخزين غير متاح', storage_protected: 'التخزين محمي من المسح التلقائي', storage_normal: 'التخزين عادي (ممكن المتصفح يمسحه لو المساحة قلت)', protect_storage: 'احمِ التخزين', protected_ok: 'التخزين اتحمى', protected_no: 'المتصفح رفض. جرب تثبت التطبيق وتحاول تاني.',
+  last_backup: 'آخر نسخة: {d} ({r})', never_backed_up: 'لسه مفيش نسخة احتياطية.', export: 'تصدير نسخة', exported: 'اتحفظت النسخة', share_backup: 'مشاركة النسخة', import: 'استيراد نسخة', imported: 'اتستورد',
+  import_title: 'استيراد نسخة احتياطية', import_body: 'في الملف: {e} إدخال، {s} مصدر، {t} قالب. الدمج بيضيف الجديد ويحدّث الأحدث. الاستبدال بيمسح اللي عندك الأول.', import_merge: 'دمج', import_replace: 'استبدال الكل', import_replace_q: 'تستبدل كل بياناتك؟', import_replace_b: 'اللي عندك دلوقتي هيتمسح ويتحط مكانه محتوى الملف.',
+  set_install: 'تثبيت التطبيق', install_b: 'ثبّته عشان يفتح كتطبيق ويشتغل من غير نت.', install: 'ثبّت', install_manual: 'على الآيفون: مشاركة ثم «إضافة إلى الشاشة الرئيسية». على أندرويد وكروم: قائمة المتصفح ثم «تثبيت التطبيق».',
+  set_danger: 'منطقة خطر', erase_all: 'مسح كل البيانات', erase_q: 'تمسح كل حاجة؟', erase_b: 'هتتمسح الإدخالات والمصادر والقوالب.', erase_q2: 'متأكد؟', erase_b2: 'مفيش رجوع. لو عندك نسخة احتياطية يبقى تمام.',
+  update_ready: 'فيه نسخة أحدث من التطبيق', reload: 'حدّث', no_templates: 'مفيش قوالب. أضف قالب الأول.',
+});
+
+Object.assign(I18N.en, {
+  menu: 'Menu', nav_home: 'Today', nav_library: 'Library', nav_sources: 'Sources', nav_review: 'Review', nav_templates: 'Templates', nav_settings: 'Settings',
+  ok: 'OK', cancel: 'Cancel', close: 'Close', continue: 'Continue', save: 'Save', saved: 'Saved', delete: 'Delete', deleted: 'Deleted', edit: 'Edit', remove: 'Remove', duplicate: 'Duplicate',
+  copy_suffix: '(copy)', merged: 'Source added to the existing entry', name: 'Name', note: 'Note', time: 'Time', today: 'today', yesterday: 'yesterday', days_ago: '{n} days ago',
+  one_day: '1 day', n_days: '{n} days', entries: 'Entries', cards: 'Cards', results: 'Results', blank: 'hidden part', listen: 'Listen',
+
+  add_entry: 'Add', edit_entry: 'Edit entry', add_first: 'Add your first entry', add_source_first: 'Add a course or source', add_here: 'Add here', save_add_another: 'Save and add another',
+  err_required: 'Fill in "{f}" first', err_name: 'Enter a name', err_link: 'The link must start with http or https', err_time: 'Write the time like 12:30', err_image: 'Could not read that image', err_fields: 'Keep at least one field',
+  err_import: 'That file is not a backup from this app',
+  discard_q: 'Discard what you typed?', discard_b: 'You have unsaved changes.', discard: 'Discard', delete_entry_q: 'Delete this entry?',
+  dup_title: 'Already in your notebook', dup_body: '"{x}" is already saved. Add the new source to the existing entry, or save it as a separate entry?', dup_merge: 'Add source to existing', dup_new: 'Save separately',
+  list_hint: 'One item per line', source: 'Source', sources: 'Sources', no_source: 'No source', new_source_opt: '+ New source', add_source: 'Add source', lesson: 'Lesson', lesson_link: 'Lesson link', lesson_link_ph: 'Lesson link (optional)',
+  tags: 'Tags', tags_ph: 'Type a tag, press Enter', deleted_source: 'Deleted source', open_link: 'Open link',
+  review_state: 'Review status', st_new: 'New', st_due: 'Due', st_next: 'Next {d}',
+
+  today_page: 'Today\'s page', due_today: 'Due for review', new_cards: 'New cards', streak: 'Day streak', not_due: 'Not due yet', start_review: 'Start review', all_caught_up: 'Everything due today is done.',
+  recent: 'Recently added', see_all: 'All', empty_home_t: 'The notebook is empty', empty_home_b: 'Log the first word or rule you heard today. You can add the course you study from first.',
+  backup_never: 'You have not made a backup yet. Your data lives on this device only.', backup_old: 'It has been over a week since your last backup.', backup_now: 'Back up now', mem_warn: 'Storage is not available in this browser. What you add will be lost when you close the page.',
+
+  empty_lib_t: 'The library is empty', empty_lib_b: 'Everything you log shows up here, ready to search and filter.', search: 'Search', search_ph: 'Search words, meanings and tags', f_type: 'All types', f_status: 'Any status',
+  sort: 'Sort', sort_new: 'Newest', sort_old: 'Oldest', sort_az: 'A to Z', no_results: 'No results', no_results_b: 'Try another word or remove some filters.', show_more: 'Show more',
+
+  sources_sub: 'The courses, books and shows you learn from', new_source: 'New source', edit_source: 'Edit source', empty_src_t: 'No sources yet', empty_src_b: 'Add the course you are following (a YouTube course, say) and log each lesson under it.',
+  source_name_ph: 'For example: Grammar course level 1', kind: 'Type', kind_course: 'Course', kind_book: 'Book', kind_video: 'Videos', kind_show: 'Show or movie', kind_chat: 'Conversation', kind_other: 'Other',
+  main_link: 'Main link', main_link_h: 'For YouTube, the time you write on an entry opens the video at that moment.', open_source: 'Open source', review_this: 'Review this source', no_source_count: 'Entries without a source',
+  no_lesson: 'No lesson number', empty_src_entries: 'No entries from this source yet.', not_found: 'Not found', delete_source_q: 'Delete this source?', delete_source_b: 'Entries stay in your library; only the source name is removed from them.',
+
+  review_sub: 'Go through the cards that are due', what_to_review: 'What do you want to review?', scope_all: 'Everything', scope_source: 'Source', scope_tag: 'Tag', scope_tpl: 'Type', scope_none: 'Nothing to pick here yet.', include_later: 'Include cards that are not due yet',
+  empty_rev_t: 'No cards to review', empty_rev_b: 'Words and rules you log turn into cards automatically.', nothing_to_review: 'Nothing to review right now', end_session: 'End session', show_answer: 'Show answer',
+  g_again: 'Again', g_hard: 'Hard', g_good: 'Good', g_easy: 'Easy', session_done: 'Session complete', reviewed: 'Reviewed', review_more: 'Review more',
+
+  templates_sub: 'Define any kind of thing you learn, with the fields that suit it', new_template: 'New template', edit_template: 'Edit template', delete_tpl_q: 'Delete this template?', delete_tpl_b: '{n} entries will be deleted with it.',
+  restore_builtin: 'Restore built-in templates', tpl_name: 'Template name', tpl_name_ph: 'For example: Pronunciation or Collocation', tpl_first_default: 'Title', tpl_fields: 'Fields', tpl_fields_h: 'The first field is the title and the only required one.',
+  field_name: 'Field name', field_type: 'Field type', field_speak: 'Speak button', add_field: 'Add field', move_up: 'Move up', move_down: 'Move down',
+  ft_text: 'Short text', ft_long: 'Long text', ft_list: 'List', ft_link: 'Link', ft_image: 'Image',
+  tpl_faces: 'Review cards', tpl_faces_h: 'Each card has a front and a back. With no cards, the template is for logging only.', add_face: 'Add card', face_name: 'Card name', face_kind: 'Card type', face_basic: 'Front and back', face_cloze: 'Fill the gap',
+  face_front: 'Front', face_back: 'Back', face_extra: 'Shown with the answer', face_cloze_field: 'Field that holds the sentence', faces_dropped: 'Saved. {n} incomplete card(s) removed.',
+
+  set_look: 'Look and language', language: 'Language', theme: 'Appearance', theme_auto: 'Auto', theme_light: 'Light', theme_dark: 'Dark', voice: 'English voice', voice_h: 'Depends on the voices installed on your device.', no_voice: 'No English voice is available on this device',
+  set_review: 'Review', new_per_session: 'New cards per session', new_per_session_h: 'The most new cards shown in one session.',
+  set_data: 'Data and backup', data_local: 'Your data is stored on this device only. Back up regularly and move it to your other device with the same two buttons.',
+  storage_mem: 'Storage is unavailable', storage_protected: 'Storage is protected from automatic cleanup', storage_normal: 'Standard storage (the browser may clear it when space runs low)', protect_storage: 'Protect storage', protected_ok: 'Storage is protected', protected_no: 'The browser declined. Install the app and try again.',
+  last_backup: 'Last backup: {d} ({r})', never_backed_up: 'No backup yet.', export: 'Export backup', exported: 'Backup saved', share_backup: 'Share backup', import: 'Import backup', imported: 'Imported',
+  import_title: 'Import a backup', import_body: 'The file has {e} entries, {s} sources and {t} templates. Merge adds what is new and keeps the newer copy. Replace erases what you have first.', import_merge: 'Merge', import_replace: 'Replace everything', import_replace_q: 'Replace all your data?', import_replace_b: 'What you have now will be erased and replaced with the file.',
+  set_install: 'Install the app', install_b: 'Install it to open like an app and work without internet.', install: 'Install', install_manual: 'On iPhone: Share, then "Add to Home Screen". On Android or Chrome: browser menu, then "Install app".',
+  set_danger: 'Danger zone', erase_all: 'Erase all data', erase_q: 'Erase everything?', erase_b: 'Entries, sources and templates will be erased.', erase_q2: 'Are you sure?', erase_b2: 'This cannot be undone. If you have a backup, you are fine.',
+  update_ready: 'A newer version is ready', reload: 'Update', no_templates: 'There are no templates. Add a template first.',
+});
+
+'use strict';
+/* ============================================================
+   UI base: DOM helper, icons, modal, toast, shared widgets
+   ============================================================ */
+
+function append(el, kids) {
+  for (const k of kids) {
+    if (k == null || k === false) continue;
+    if (Array.isArray(k)) append(el, k);
+    else el.append(k.nodeType ? k : document.createTextNode(String(k)));
+  }
+}
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  if (props) {
+    for (const k in props) {
+      const v = props[k];
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'html') el.innerHTML = v; // static, trusted strings only (icons)
+      else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+      else if (k === 'value' || k === 'checked' || k === 'disabled' || k === 'selected') el[k] = v;
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+  }
+  append(el, kids);
+  return el;
+}
+
+const ICONS = {
+  home: '<path d="M3 11.5L12 4l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',
+  library: '<path d="M6 3h11a2 2 0 012 2v14a2 2 0 01-2 2H6z"/><path d="M6 3v18M10 8h6M10 12h6"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  folder: '<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
+  cards: '<path d="M8 7h9a2 2 0 012 2v8a2 2 0 01-2 2H8a2 2 0 01-2-2V9a2 2 0 012-2z"/><path d="M9 4h8"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',
+  speaker: '<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  download: '<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
+  upload: '<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>',
+  link: '<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+  play: '<path d="M8 5v14l11-7z"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  grid: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+  up: '<path d="M6 15l6-6 6 6"/>',
+  down: '<path d="M6 9l6 6 6-6"/>',
+  flame: '<path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
+  copy: '<path d="M9 9h10v10H9z"/><path d="M5 15V5h10"/>',
+  chevron: '<path d="M9 6l6 6-6 6"/>',
+  back: '<path d="M15 6l-6 6 6 6"/>',
+  share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>',
+  image: '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M5 17l5-4 3 2.5 3-3 3 3"/>',
+};
+function icon(name, size = 22) {
+  return h('span', {
+    class: 'ico',
+    html: '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>',
+  });
+}
+
+/* ---------------- Toast ---------------- */
+function toast(msg, action) {
+  const box = $('#toasts');
+  if (!box) return;
+  const el = h('div', { class: 'toast', role: 'status' }, h('span', null, msg),
+    action && h('button', { class: 'toast-act', onclick: () => { action.fn(); el.remove(); } }, action.label));
+  box.append(el);
+  setTimeout(() => el.remove(), action ? 9000 : 2600);
+}
+
+/* ---------------- Modal ---------------- */
+const modals = [];
+function openModal(build, opts = {}) {
+  const prevFocus = document.activeElement;
+  const scrim = h('div', { class: 'scrim' });
+  const sheet = h('div', { class: 'sheet ' + (opts.cls || ''), role: 'dialog', 'aria-modal': 'true' });
+  scrim.append(sheet);
+  const api = { el: sheet, scrim, closed: false };
+  api.close = (v) => {
+    if (api.closed) return;
+    api.closed = true;
+    scrim.remove();
+    const i = modals.indexOf(api);
+    if (i >= 0) modals.splice(i, 1);
+    if (!modals.length) document.body.classList.remove('noscroll');
+    if (prevFocus && prevFocus.focus && document.contains(prevFocus)) { try { prevFocus.focus(); } catch (e) { /* ignore */ } }
+    if (opts.onclose) opts.onclose(v);
+  };
+  api.request = async () => {
+    if (opts.guard && !(await opts.guard())) return;
+    api.close();
+  };
+  let downOnScrim = false;
+  scrim.addEventListener('pointerdown', (e) => { downOnScrim = e.target === scrim; });
+  scrim.addEventListener('click', (e) => { if (e.target === scrim && downOnScrim) api.request(); });
+  build(sheet, api);
+  document.body.append(scrim);
+  modals.push(api);
+  document.body.classList.add('noscroll');
+  const first = sheet.querySelector('[data-autofocus]');
+  if (first) first.focus();
+  return api;
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modals.length) { e.preventDefault(); modals[modals.length - 1].request(); }
+});
+
+function sheetHead(title, api, extra) {
+  return h('div', { class: 'sheet-head' },
+    h('h2', { class: 'sheet-title' }, title),
+    extra,
+    h('button', { class: 'icon-btn', 'aria-label': t('close'), onclick: () => api.request() }, icon('close')));
+}
+
+/* Confirm / choice dialog. Resolves to the chosen value, or null when cancelled. */
+function ask({ title, body, ok, cancel, danger, choices }) {
+  return new Promise((resolve) => {
+    let result = null;
+    openModal((sheet, api) => {
+      const list = choices || [{ label: ok || t('ok'), value: true, cls: danger ? 'danger' : 'primary' }];
+      sheet.append(h('div', { class: 'dlg' },
+        h('h2', { class: 'dlg-title' }, title),
+        body ? h('p', { class: 'dlg-body', dir: 'auto' }, body) : null,
+        h('div', { class: 'dlg-actions' },
+          list.map((c) => h('button', { class: 'btn ' + (c.cls || ''), onclick: () => { result = c.value; api.close(); } }, c.label)),
+          h('button', { class: 'btn ghost', 'data-autofocus': '', onclick: () => api.close() }, cancel || t('cancel')))));
+    }, { cls: 'small', onclose: () => resolve(result) });
+  });
+}
+
+/* ---------------- Speech ---------------- */
+function speak(text) {
+  const s = String(text || '').replace(/\{\{|\}\}/g, '').replace(/\n+/g, '. ').trim();
+  if (!s) return;
+  if (!('speechSynthesis' in window)) { toast(t('no_voice')); return; }
+  try {
+    speechSynthesis.cancel();
+    const want = S.meta.voice || 'en-US';
+    const u = new SpeechSynthesisUtterance(s);
+    u.lang = want;
+    const voices = speechSynthesis.getVoices();
+    const v = voices.find((x) => x.lang.replace('_', '-') === want) || voices.find((x) => x.lang.toLowerCase().startsWith('en'));
+    if (v) u.voice = v;
+    u.rate = 0.92;
+    u.onerror = () => toast(t('no_voice'));
+    speechSynthesis.speak(u);
+  } catch (e) { toast(t('no_voice')); }
+}
+function speakBtn(text) {
+  return h('button', { class: 'icon-btn speak', type: 'button', 'aria-label': t('listen'), onclick: (ev) => { ev.stopPropagation(); speak(typeof text === 'function' ? text() : text); } }, icon('speaker', 18));
+}
+
+/* ---------------- Field display ---------------- */
+function fieldView(fd, val, opts = {}) {
+  if (!fd) return null;
+  const v = String(val == null ? '' : val).trim();
+  if (!v) return null;
+  let body;
+  if (fd.type === 'list') {
+    body = h('ul', { class: 'f-list' }, v.split('\n').map((s) => s.trim()).filter(Boolean).map((s) => h('li', { dir: 'auto' }, s)));
+  } else if (fd.type === 'link') {
+    body = isHttp(v)
+      ? h('a', { class: 'f-link', href: v, target: '_blank', rel: 'noopener noreferrer', dir: 'ltr' }, v.replace(/^https?:\/\//i, '').slice(0, 60))
+      : h('div', { class: 'f-text', dir: 'auto' }, v);
+  } else if (fd.type === 'image') {
+    if (!v.startsWith('data:image/')) return null;
+    body = h('img', { class: 'f-img', src: v, alt: '' });
+  } else {
+    const inner = opts.mark ? h('span', { class: 'mark' }, v) : v;
+    body = h('div', { class: 'f-text' + (fd.type === 'long' ? ' long' : ''), dir: 'auto' }, inner);
+  }
+  return h('div', { class: 'f' + (opts.big ? ' big' : '') },
+    opts.labels === false ? null : h('div', { class: 'f-label' }, L(fd.label)),
+    h('div', { class: 'f-body' }, body, fd.speak && (fd.type === 'text' || fd.type === 'long' || fd.type === 'list') ? speakBtn(v) : null));
+}
+function clozeNodes(text, reveal) {
+  const out = [];
+  const re = /\{\{([^}]+?)\}\}/g;
+  let last = 0, m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    const parts = m[1].split('::');
+    out.push(reveal ? h('span', { class: 'mark' }, parts[0]) : h('span', { class: 'blank', 'aria-label': t('blank') }, parts[1] || ''));
+    last = re.lastIndex;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
+/* ---------------- Small widgets ---------------- */
+function selectEl(options, value, onchange, attrs) {
+  const el = h('select', Object.assign({ onchange: (e) => onchange(e.target.value) }, attrs || {}),
+    options.map((o) => h('option', { value: o.v, selected: String(o.v) === String(value) }, o.l)));
+  el.value = String(value);
+  return el;
+}
+function segmented(options, value, onpick, label) {
+  return h('div', { class: 'seg', role: 'group', 'aria-label': label || '' },
+    options.map((o) => h('button', { type: 'button', class: o.v === value ? 'on' : '', 'aria-pressed': o.v === value ? 'true' : 'false', onclick: () => onpick(o.v) }, o.l)));
+}
+function emptyState(title, body, actions) {
+  return h('div', { class: 'empty' }, h('h3', null, title), body ? h('p', null, body) : null, actions ? h('div', { class: 'empty-actions' }, actions) : null);
+}
+function spineColor(c) {
+  if (c && c.color) return c.color;
+  let n = 0;
+  const s = (c && c.id) || '';
+  for (let i = 0; i < s.length; i++) n = (n * 31 + s.charCodeAt(i)) >>> 0;
+  return 'hsl(' + (n % 360) + ' 62% 48%)';
+}
+function intervalLabel(days) { return days === 1 ? t('one_day') : t('n_days', { n: days }); }
+
+function downloadFile(name, text, type) {
+  const blob = new Blob([text], { type: type || 'application/json' });
+  const a = h('a', { href: URL.createObjectURL(blob), download: name });
+  document.body.append(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+/* Resize an image file to a compact JPEG data URL. */
+function readImage(file, maxSide = 900) {
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onerror = () => reject(fr.error);
+    fr.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('bad image'));
+      img.onload = () => {
+        const k = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+
+async function maybePersist() {
+  try {
+    if (navigator.storage && navigator.storage.persist && !S.meta.persistAsked) {
+      await setMeta('persistAsked', 1);
+      await navigator.storage.persist();
+    }
+  } catch (e) { /* ignore */ }
+}
+
+'use strict';
+/* ============================================================
+   Editors: entry (add / edit / view), source, template
+   ============================================================ */
+
+let afterChange = () => {}; // set by app.js — re-renders the current page
+
+/* ---------------- Tag input ---------------- */
+function tagInput(tags, onchange) {
+  const listId = 'tags-' + uid();
+  const wrap = h('div', { class: 'tags-in' });
+  const input = h('input', { type: 'text', list: listId, dir: 'auto', placeholder: t('tags_ph'), enterkeyhint: 'done', 'aria-label': t('tags') });
+  const dl = h('datalist', { id: listId }, allTags().map((x) => h('option', { value: x })));
+  function commit() {
+    const raw = input.value.split(/[,،]/).map((x) => x.trim()).filter(Boolean);
+    let changed = false;
+    raw.forEach((x) => { if (!tags.some((y) => norm(y) === norm(x))) { tags.push(x); changed = true; } });
+    input.value = '';
+    if (raw.length) draw();
+    if (changed) onchange();
+  }
+  function draw() {
+    wrap.replaceChildren(
+      ...tags.map((x, i) => h('span', { class: 'chip tag' }, x,
+        h('button', { type: 'button', 'aria-label': t('remove'), onclick: () => { tags.splice(i, 1); draw(); onchange(); } }, icon('close', 14)))),
+      input, dl);
+  }
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ',' || e.key === '،') { if (input.value.trim()) { e.preventDefault(); e.stopPropagation(); commit(); } }
+    else if (e.key === 'Backspace' && !input.value && tags.length) { tags.pop(); draw(); onchange(); }
+  });
+  input.addEventListener('change', commit);
+  input.addEventListener('blur', commit);
+  draw();
+  return wrap;
+}
+
+/* ---------------- Source editor (create / edit a course, book, series...) ---------------- */
+const KINDS = ['course', 'book', 'video', 'show', 'chat', 'other'];
+function openSourceEditor(id, onsave) {
+  const orig = id ? idx.course[id] : null;
+  const w = orig ? JSON.parse(JSON.stringify(orig)) : { id: uid(), name: '', kind: 'course', link: '', note: '', created: now() };
+  let saved = false;
+  openModal((sheet, api) => {
+    const name = h('input', { type: 'text', dir: 'auto', value: w.name, placeholder: t('source_name_ph'), 'data-autofocus': '', oninput: (e) => { w.name = e.target.value; } });
+    const link = h('input', { type: 'url', dir: 'ltr', value: w.link || '', placeholder: 'https://youtube.com/playlist?list=...', oninput: (e) => { w.link = e.target.value; } });
+    const note = h('textarea', { rows: 3, dir: 'auto', value: w.note || '', oninput: (e) => { w.note = e.target.value; } });
+    async function save() {
+      w.name = w.name.trim();
+      if (!w.name) { toast(t('err_name')); name.focus(); return; }
+      w.link = (w.link || '').trim();
+      if (w.link && !isHttp(w.link)) { toast(t('err_link')); link.focus(); return; }
+      await saveCourse(w);
+      saved = true;
+      api.close();
+      toast(t('saved'));
+    }
+    sheet.append(
+      sheetHead(orig ? t('edit_source') : t('new_source'), api),
+      h('div', { class: 'sheet-body form' },
+        h('label', { class: 'fld' }, h('span', { class: 'fld-l' }, t('name')), name),
+        h('label', { class: 'fld' }, h('span', { class: 'fld-l' }, t('kind')),
+          selectEl(KINDS.map((k) => ({ v: k, l: t('kind_' + k) })), w.kind || 'course', (v) => { w.kind = v; })),
+        h('label', { class: 'fld' }, h('span', { class: 'fld-l' }, t('main_link')), link, h('span', { class: 'fld-h' }, t('main_link_h'))),
+        h('label', { class: 'fld' }, h('span', { class: 'fld-l' }, t('note')), note)),
+      h('div', { class: 'sheet-foot' }, h('button', { class: 'btn primary', onclick: save }, t('save'))));
+    sheet.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); save(); } });
+  }, { onclose: () => { if (onsave) onsave(saved ? w : null); } });
+}
+function quickNewSource() { return new Promise((res) => openSourceEditor(null, (c) => res(c ? c.id : null))); }
+
+/* ---------------- Entry view ---------------- */
+function openEntryView(id) {
+  const e = idx.entry[id];
+  if (!e) return;
+  const tpl = idx.tpl[e.tpl];
+  if (!tpl) return;
+  openModal((sheet, api) => {
+    const body = h('div', { class: 'sheet-body view' });
+    tpl.fields.forEach((fd, i) => {
+      const v = fieldView(fd, e.f[fd.key], { big: i === 0, mark: i === 0 && fd.type === 'text' });
+      if (v) body.append(v);
+    });
+    const srcs = (e.sources || []).filter((s) => s.course || s.lesson !== '' || s.time || s.link);
+    if (srcs.length) {
+      body.append(h('div', { class: 'f' },
+        h('div', { class: 'f-label' }, t('sources')),
+        h('ul', { class: 'src-list' }, srcs.map((s) => {
+          const link = sourceLink(s);
+          return h('li', null,
+            idx.course[s.course] ? h('a', { href: '#/source/' + s.course, onclick: () => api.close() }, sourceLabel(s)) : h('span', null, sourceLabel(s)),
+            link ? h('a', { class: 'icon-btn', href: link, target: '_blank', rel: 'noopener noreferrer', 'aria-label': t('open_link') }, icon(s.time ? 'play' : 'link', 18)) : null);
+        }))));
+    }
+    if ((e.tags || []).length) body.append(h('div', { class: 'f' }, h('div', { class: 'f-label' }, t('tags')), h('div', { class: 'chips' }, e.tags.map((x) => h('span', { class: 'chip tag' }, x)))));
+    const cards = cardsOfEntry(e);
+    if (cards.length) {
+      body.append(h('div', { class: 'f' }, h('div', { class: 'f-label' }, t('review_state')),
+        h('ul', { class: 'state-list' }, cards.map((c) => {
+          const s = cardState(c);
+          const txt = s === 'new' ? t('st_new') : (s === 'due' ? t('st_due') : t('st_next', { d: fmtDate(c.st.due) }));
+          return h('li', null, h('span', null, L(c.face.name)), h('span', { class: 'st st-' + s }, txt));
+        }))));
+    }
+    sheet.append(
+      sheetHead(L(tpl.name), api),
+      body,
+      h('div', { class: 'sheet-foot spread' },
+        h('button', { class: 'btn ghost danger-t', onclick: async () => {
+          const ok = await ask({ title: t('delete_entry_q'), body: primaryText(e), ok: t('delete'), danger: true });
+          if (ok) { await removeEntry(id); api.close(); toast(t('deleted')); afterChange(); }
+        } }, icon('trash', 18), t('delete')),
+        h('button', { class: 'btn primary', onclick: () => { api.close(); openEntryEditor({ id }); } }, icon('edit', 18), t('edit'))));
+  });
+}
+
+/* ---------------- Entry editor (add / edit) ---------------- */
+function openEntryEditor(opts = {}) {
+  const editing = opts.id ? idx.entry[opts.id] : null;
+  if (!S.templates.length) { toast(t('no_templates')); location.hash = '#/templates'; return; }
+  const data = editing ? JSON.parse(JSON.stringify(editing)) : { f: {}, tags: [], sources: [] };
+  data.f = data.f || {}; data.tags = data.tags || [];
+  let tplId = editing ? editing.tpl : (idx.tpl[opts.tpl] ? opts.tpl : (idx.tpl[S.meta.lastTpl] ? S.meta.lastTpl : S.templates[0].id));
+  let srcs;
+  if (editing) srcs = (data.sources || []).map((s) => ({ course: s.course || '', lesson: s.lesson == null ? '' : s.lesson, time: s.time || '', link: s.link || '' }));
+  else {
+    const c = opts.course !== undefined ? opts.course : S.meta.lastCourse;
+    srcs = c && idx.course[c] ? [{ course: c, lesson: opts.lesson !== undefined ? opts.lesson : (S.meta.lastLesson == null ? '' : S.meta.lastLesson), time: '', link: '' }] : [];
+  }
+  let dirty = false;
+  const markDirty = () => { dirty = true; };
+
+  openModal((sheet, api) => {
+    const tplBar = h('div', { class: 'tpl-bar', role: 'tablist' });
+    const fieldsBox = h('div', { class: 'ed-fields' });
+    const srcBox = h('div', { class: 'ed-src' });
+    const tagBox = h('div', null);
+
+    function drawTplBar() {
+      if (editing) { tplBar.replaceChildren(h('span', { class: 'chip on' }, L(idx.tpl[tplId].name))); return; }
+      tplBar.replaceChildren(...S.templates.map((tp) => h('button', {
+        type: 'button', role: 'tab', 'aria-selected': tp.id === tplId ? 'true' : 'false', class: 'chip' + (tp.id === tplId ? ' on' : ''),
+        onclick: () => { tplId = tp.id; drawTplBar(); drawFields(); focusFirst(); },
+      }, L(tp.name))));
+    }
+
+    function focusFirst() { const f = fieldsBox.querySelector('input,textarea'); if (f) f.focus(); }
+    function drawFields() {
+      const tpl = idx.tpl[tplId];
+      fieldsBox.replaceChildren();
+      const controls = [];
+      tpl.fields.forEach((fd, i) => {
+        const k = fd.key;
+        let ctl;
+        if (fd.type === 'long' || fd.type === 'list') {
+          ctl = h('textarea', {
+            rows: fd.type === 'list' ? 3 : 3, dir: 'auto', value: data.f[k] || '',
+            placeholder: fd.type === 'list' ? t('list_hint') : '',
+            oninput: (ev) => { data.f[k] = ev.target.value; markDirty(); grow(ev.target); },
+          });
+          setTimeout(() => grow(ctl), 0);
+        } else if (fd.type === 'image') {
+          const prev = h('div', { class: 'img-prev' });
+          const drawPrev = () => {
+            prev.replaceChildren();
+            if (data.f[k]) prev.append(h('img', { src: data.f[k], alt: '' }), h('button', { type: 'button', class: 'btn ghost sm', onclick: () => { data.f[k] = ''; markDirty(); drawPrev(); } }, icon('trash', 16), t('remove')));
+          };
+          ctl = h('div', null,
+            h('input', { type: 'file', accept: 'image/*', 'aria-label': L(fd.label), onchange: async (ev) => {
+              const file = ev.target.files && ev.target.files[0];
+              if (!file) return;
+              try { data.f[k] = await readImage(file); markDirty(); drawPrev(); } catch (er) { toast(t('err_image')); }
+            } }), prev);
+          drawPrev();
+        } else {
+          ctl = h('input', {
+            type: fd.type === 'link' ? 'url' : 'text', dir: fd.type === 'link' ? 'ltr' : 'auto', value: data.f[k] || '',
+            enterkeyhint: i === tpl.fields.length - 1 ? 'done' : 'next', autocapitalize: 'off', autocomplete: 'off', spellcheck: 'false',
+            oninput: (ev) => { data.f[k] = ev.target.value; markDirty(); },
+            onkeydown: (ev) => {
+              if (ev.key !== 'Enter' || ev.isComposing) return;
+              ev.preventDefault();
+              const next = controls[i + 1];
+              if (next) next.focus(); else save(!editing);
+            },
+          });
+        }
+        controls.push(ctl.matches && ctl.matches('input,textarea') ? ctl : ctl.querySelector('input,textarea') || ctl);
+        if (i === 0 && !editing) ctl.setAttribute('data-autofocus', '');
+        const hint = fd.hint ? h('span', { class: 'fld-h' }, L(fd.hint)) : null;
+        fieldsBox.append(h('label', { class: 'fld' + (i === 0 ? ' req' : '') },
+          h('span', { class: 'fld-l' }, h('span', { class: 'lbl' }, L(fd.label)), fd.speak && (fd.type === 'text' || fd.type === 'long' || fd.type === 'list')
+            ? h('button', { type: 'button', class: 'icon-btn speak', 'aria-label': t('listen'), onclick: (ev) => { ev.preventDefault(); speak(data.f[k]); } }, icon('speaker', 16)) : null),
+          ctl, hint));
+      });
+    }
+    function grow(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight + 2, 320) + 'px'; }
+
+    function drawSrcs() {
+      srcBox.replaceChildren();
+      srcs.forEach((s, i) => {
+        const opts2 = [{ v: '', l: t('no_source') }, ...S.courses.slice().sort((a, b) => a.name.localeCompare(b.name)).map((c) => ({ v: c.id, l: c.name }))];
+        if (s.course && !idx.course[s.course]) opts2.push({ v: s.course, l: t('deleted_source') });
+        opts2.push({ v: '__new', l: t('new_source_opt') });
+        const sel = selectEl(opts2, s.course, async (v) => {
+          if (v === '__new') { const id = await quickNewSource(); s.course = id || ''; drawSrcs(); return; }
+          s.course = v; markDirty();
+        }, { 'aria-label': t('source') });
+        srcBox.append(h('div', { class: 'src-row' },
+          h('div', { class: 'src-main' },
+            sel,
+            h('input', { type: 'text', dir: 'auto', class: 'in-s', value: String(s.lesson), placeholder: t('lesson'), 'aria-label': t('lesson'), oninput: (ev) => { s.lesson = ev.target.value; markDirty(); } }),
+            h('input', { type: 'text', dir: 'ltr', class: 'in-s', value: s.time, placeholder: '12:30', inputmode: 'numeric', 'aria-label': t('time'), oninput: (ev) => { s.time = ev.target.value; markDirty(); } }),
+            h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('remove'), onclick: () => { srcs.splice(i, 1); markDirty(); drawSrcs(); } }, icon('close', 18))),
+          h('input', { type: 'url', dir: 'ltr', class: 'in-link', value: s.link, placeholder: t('lesson_link_ph'), 'aria-label': t('lesson_link'), oninput: (ev) => { s.link = ev.target.value; markDirty(); } })));
+      });
+      srcBox.append(h('button', { type: 'button', class: 'btn ghost sm', onclick: () => { srcs.push({ course: srcs.length ? srcs[srcs.length - 1].course : '', lesson: '', time: '', link: '' }); drawSrcs(); } }, icon('plus', 16), t('add_source')));
+    }
+
+    async function save(another) {
+      const tpl = idx.tpl[tplId];
+      const first = tpl.fields[0];
+      const f = {};
+      tpl.fields.forEach((fd) => { const v = String(data.f[fd.key] == null ? '' : data.f[fd.key]); f[fd.key] = fd.type === 'image' ? v : v.trim(); });
+      if (!f[first.key]) {
+        toast(t('err_required', { f: L(first.label) }));
+        const el = fieldsBox.querySelector('input,textarea'); if (el) el.focus();
+        return;
+      }
+      for (const s of srcs) {
+        if (s.link && !isHttp(s.link)) { toast(t('err_link')); return; }
+        if (s.time && parseTime(s.time) == null) { toast(t('err_time')); return; }
+      }
+      const cleanSrcs = srcs.map((s) => ({ course: s.course, lesson: String(s.lesson).trim(), time: String(s.time).trim(), link: String(s.link).trim() }))
+        .filter((s) => s.course || s.lesson || s.time || s.link);
+      let entry = editing;
+      // Duplicate check (new entries only)
+      if (!editing) {
+        const key = norm(f[first.key]);
+        const dup = S.entries.find((x) => x.tpl === tplId && norm(x.f[first.key]) === key);
+        if (dup) {
+          const choice = await ask({
+            title: t('dup_title'), body: t('dup_body', { x: f[first.key] }),
+            choices: [{ label: t('dup_merge'), value: 'merge', cls: 'primary' }, { label: t('dup_new'), value: 'new', cls: 'ghost' }],
+          });
+          if (!choice) return;
+          if (choice === 'merge') {
+            dup.sources = dup.sources || [];
+            cleanSrcs.forEach((s) => { if (!dup.sources.some((x) => x.course === s.course && String(x.lesson) === s.lesson && (x.time || '') === s.time)) dup.sources.push(s); });
+            dup.tags = dup.tags || [];
+            data.tags.forEach((x) => { if (!dup.tags.some((y) => norm(y) === norm(x))) dup.tags.push(x); });
+            tpl.fields.forEach((fd) => { if (!hasVal(dup, fd.key) && f[fd.key]) dup.f[fd.key] = f[fd.key]; });
+            await saveEntry(dup);
+            await afterSave(another, true);
+            return;
+          }
+        }
+      }
+      if (!entry) entry = { id: uid(), created: now(), srs: {} };
+      entry.tpl = tplId; entry.f = f; entry.tags = data.tags.slice(); entry.sources = cleanSrcs;
+      await saveEntry(entry);
+      await afterSave(another, false);
+    }
+
+    async function afterSave(another, merged) {
+      const first = srcs.find((s) => s.course) || srcs[0];
+      await setMeta('lastTpl', tplId);
+      if (first && first.course) { await setMeta('lastCourse', first.course); await setMeta('lastLesson', first.lesson); }
+      maybePersist();
+      afterChange();
+      if (another && !editing) {
+        data.f = {}; dirty = false;
+        srcs.forEach((s) => { s.time = ''; s.link = ''; });
+        drawFields(); drawSrcs();
+        toast(merged ? t('merged') : t('saved'));
+        focusFirst();
+      } else {
+        dirty = false;
+        api.close();
+        toast(merged ? t('merged') : t('saved'));
+      }
+    }
+
+    drawTplBar(); drawFields(); drawSrcs();
+    tagBox.append(tagInput(data.tags, markDirty));
+
+    sheet.append(
+      sheetHead(editing ? t('edit_entry') : t('add_entry'), api),
+      h('div', { class: 'sheet-body form' },
+        tplBar,
+        fieldsBox,
+        h('div', { class: 'sec-t' }, t('source')), srcBox,
+        h('div', { class: 'sec-t' }, t('tags')), tagBox),
+      h('div', { class: 'sheet-foot spread' },
+        editing
+          ? h('button', { class: 'btn ghost danger-t', type: 'button', onclick: async () => {
+            const ok = await ask({ title: t('delete_entry_q'), body: primaryText(editing), ok: t('delete'), danger: true });
+            if (ok) { dirty = false; await removeEntry(editing.id); api.close(); toast(t('deleted')); afterChange(); }
+          } }, icon('trash', 18), t('delete'))
+          : h('button', { class: 'btn ghost', type: 'button', onclick: () => save(true) }, t('save_add_another')),
+        h('button', { class: 'btn primary', type: 'button', onclick: () => save(false) }, icon('check', 18), t('save'))));
+
+    sheet.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); save(false); } });
+  }, {
+    cls: 'tall',
+    guard: async () => (!dirty ? true : !!(await ask({ title: t('discard_q'), body: t('discard_b'), ok: t('discard'), danger: true }))),
+  });
+}
+
+/* ---------------- Template editor ---------------- */
+const FIELD_TYPES = ['text', 'long', 'list', 'link', 'image'];
+function openTemplateEditor(id) {
+  const orig = id ? idx.tpl[id] : null;
+  const w = {
+    id: orig ? orig.id : 'tpl-' + uid(),
+    name: orig ? L(orig.name) : '',
+    fields: orig
+      ? orig.fields.map((f) => ({ key: f.key, type: f.type, speak: !!f.speak, hint: f.hint, label: L(f.label), _orig: f.label }))
+      : [{ key: 'f' + uid(), type: 'text', speak: false, label: '' }, { key: 'f' + uid(), type: 'text', speak: false, label: '' }],
+    faces: orig
+      ? (orig.faces || []).map((c) => ({ id: c.id, kind: c.kind || 'basic', front: (c.front || []).slice(), back: (c.back || []).slice(), cloze: c.cloze || '', name: L(c.name), _orig: c.name }))
+      : [],
+  };
+  if (!orig) { w.fields[0].label = t('tpl_first_default'); }
+  openModal((sheet, api) => {
+    const body = h('div', { class: 'sheet-body form' });
+
+    function draw() {
+      body.replaceChildren();
+      body.append(h('label', { class: 'fld' }, h('span', { class: 'fld-l' }, t('tpl_name')),
+        h('input', { type: 'text', dir: 'auto', value: w.name, placeholder: t('tpl_name_ph'), 'data-autofocus': '', oninput: (e) => { w.name = e.target.value; } })));
+
+      body.append(h('div', { class: 'sec-t' }, t('tpl_fields')), h('p', { class: 'fld-h' }, t('tpl_fields_h')));
+      w.fields.forEach((f, i) => {
+        body.append(h('div', { class: 'tf-row' },
+          h('div', { class: 'tf-main' },
+            h('input', { type: 'text', dir: 'auto', value: f.label, placeholder: t('field_name'), 'aria-label': t('field_name'), oninput: (e) => { f.label = e.target.value; } }),
+            selectEl(FIELD_TYPES.map((x) => ({ v: x, l: t('ft_' + x) })), f.type, (v) => { f.type = v; if (v === 'link' || v === 'image') f.speak = false; draw(); }, { 'aria-label': t('field_type') })),
+          h('div', { class: 'tf-tools' },
+            (f.type === 'text' || f.type === 'long' || f.type === 'list')
+              ? h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: !!f.speak, onchange: (e) => { f.speak = e.target.checked; } }), t('field_speak')) : h('span'),
+            h('span', { class: 'tf-btns' },
+              h('button', { type: 'button', class: 'icon-btn', disabled: i === 0, 'aria-label': t('move_up'), onclick: () => { [w.fields[i - 1], w.fields[i]] = [w.fields[i], w.fields[i - 1]]; draw(); } }, icon('up', 18)),
+              h('button', { type: 'button', class: 'icon-btn', disabled: i === w.fields.length - 1, 'aria-label': t('move_down'), onclick: () => { [w.fields[i + 1], w.fields[i]] = [w.fields[i], w.fields[i + 1]]; draw(); } }, icon('down', 18)),
+              h('button', { type: 'button', class: 'icon-btn', disabled: w.fields.length <= 1, 'aria-label': t('remove'), onclick: () => {
+                const k = f.key; w.fields.splice(i, 1);
+                w.faces.forEach((c) => { c.front = c.front.filter((x) => x !== k); c.back = c.back.filter((x) => x !== k); if (c.cloze === k) c.cloze = ''; });
+                draw();
+              } }, icon('trash', 18))))));
+      });
+      body.append(h('button', { type: 'button', class: 'btn ghost sm', onclick: () => { w.fields.push({ key: 'f' + uid(), type: 'text', speak: false, label: '' }); draw(); } }, icon('plus', 16), t('add_field')));
+
+      body.append(h('div', { class: 'sec-t' }, t('tpl_faces')), h('p', { class: 'fld-h' }, t('tpl_faces_h')));
+      w.faces.forEach((c, i) => {
+        const named = w.fields.filter((f) => f.label.trim());
+        const box = (list, k) => h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: list.includes(k), onchange: (e) => { if (e.target.checked) { if (!list.includes(k)) list.push(k); } else { const j = list.indexOf(k); if (j >= 0) list.splice(j, 1); } } }), (w.fields.find((f) => f.key === k) || {}).label);
+        body.append(h('div', { class: 'face-card' },
+          h('div', { class: 'face-top' },
+            h('input', { type: 'text', dir: 'auto', value: c.name, placeholder: t('face_name'), 'aria-label': t('face_name'), oninput: (e) => { c.name = e.target.value; } }),
+            selectEl([{ v: 'basic', l: t('face_basic') }, { v: 'cloze', l: t('face_cloze') }], c.kind, (v) => { c.kind = v; draw(); }, { 'aria-label': t('face_kind') }),
+            h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('remove'), onclick: () => { w.faces.splice(i, 1); draw(); } }, icon('trash', 18))),
+          c.kind === 'cloze'
+            ? h('div', { class: 'face-sec' }, h('div', { class: 'fld-l' }, t('face_cloze_field')),
+              selectEl([{ v: '', l: '-' }, ...w.fields.filter((f) => f.type === 'text' || f.type === 'long').map((f) => ({ v: f.key, l: f.label || '?' }))], c.cloze, (v) => { c.cloze = v; }))
+            : h('div', { class: 'face-sec' }, h('div', { class: 'fld-l' }, t('face_front')), h('div', { class: 'chks' }, named.map((f) => box(c.front, f.key)))),
+          h('div', { class: 'face-sec' }, h('div', { class: 'fld-l' }, c.kind === 'cloze' ? t('face_extra') : t('face_back')), h('div', { class: 'chks' }, named.map((f) => box(c.back, f.key))))));
+      });
+      body.append(h('button', { type: 'button', class: 'btn ghost sm', onclick: () => {
+        const f0 = w.fields[0], f1 = w.fields[1];
+        w.faces.push({ id: 'fc' + uid(), kind: 'basic', front: f0 ? [f0.key] : [], back: f1 ? [f1.key] : [], cloze: '', name: '' });
+        draw();
+      } }, icon('plus', 16), t('add_face')));
+    }
+
+    async function save() {
+      const name = w.name.trim();
+      if (!name) { toast(t('err_name')); return; }
+      const fields = w.fields.filter((f) => f.label.trim());
+      if (!fields.length) { toast(t('err_fields')); return; }
+      const keys = new Set(fields.map((f) => f.key));
+      let dropped = 0;
+      const faces = [];
+      for (const c of w.faces) {
+        const front = c.front.filter((k) => keys.has(k));
+        const back = c.back.filter((k) => keys.has(k));
+        const ok = c.kind === 'cloze' ? keys.has(c.cloze) : (front.length && back.length);
+        if (!ok) { dropped++; continue; }
+        const label = (k) => (fields.find((f) => f.key === k) || {}).label;
+        const autoName = c.kind === 'cloze' ? t('face_cloze') : front.map(label).join(' + ') + ' > ' + back.map(label).join(' + ');
+        const nm = c.name.trim();
+        faces.push({
+          id: c.id, kind: c.kind, front: c.kind === 'cloze' ? [] : front, back, cloze: c.kind === 'cloze' ? c.cloze : undefined,
+          name: nm ? (c._orig && L(c._orig) === nm ? c._orig : nm) : autoName,
+        });
+      }
+      const tpl = {
+        id: w.id, order: orig ? orig.order : (Math.max(0, ...S.templates.map((x) => x.order || 0)) + 1), builtin: orig ? orig.builtin : undefined,
+        name: orig && L(orig.name) === name ? orig.name : name,
+        fields: fields.map((f) => ({
+          key: f.key, type: f.type, speak: !!f.speak, hint: f.hint,
+          label: f._orig && L(f._orig) === f.label.trim() ? f._orig : f.label.trim(),
+        })),
+        faces,
+      };
+      await saveTemplate(tpl);
+      api.close();
+      toast(dropped ? t('faces_dropped', { n: dropped }) : t('saved'));
+      afterChange();
+    }
+    draw();
+    sheet.append(sheetHead(orig ? t('edit_template') : t('new_template'), api), body,
+      h('div', { class: 'sheet-foot spread' },
+        orig ? h('button', { class: 'btn ghost danger-t', type: 'button', onclick: async () => {
+          const n = S.entries.filter((e) => e.tpl === orig.id).length;
+          const ok = await ask({ title: t('delete_tpl_q'), body: n ? t('delete_tpl_b', { n }) : null, ok: t('delete'), danger: true });
+          if (ok) { await removeTemplate(orig.id); api.close(); toast(t('deleted')); afterChange(); }
+        } }, icon('trash', 18), t('delete')) : h('span'),
+        h('button', { class: 'btn primary', type: 'button', onclick: save }, icon('check', 18), t('save'))));
+  }, { cls: 'tall' });
+}
+
+'use strict';
+/* ============================================================
+   Pages: home, library, sources, review, templates, settings
+   ============================================================ */
+
+let rerender = () => {}; // set by app.js
+
+function pageHead(title, sub, actions) {
+  return h('header', { class: 'page-head' },
+    h('div', null, h('h1', null, title), sub ? h('p', { class: 'sub' }, sub) : null),
+    actions ? h('div', { class: 'head-actions' }, actions) : null);
+}
+function btn(label, cls, onclick, ico) {
+  return h('button', { type: 'button', class: 'btn ' + (cls || ''), onclick }, ico ? icon(ico, 18) : null, label);
+}
+function ledger(label, value) {
+  return h('div', { class: 'ledger' }, h('span', { class: 'led-l' }, label), h('span', { class: 'led-d', 'aria-hidden': 'true' }), h('span', { class: 'led-v' }, String(value)));
+}
+
+/* ---------------- Backup helpers ---------------- */
+function backupState() {
+  if (!S.entries.length) return null;
+  const last = S.meta.lastExport;
+  if (!last) {
+    const oldest = Math.min(...S.entries.map((e) => e.created || now()));
+    return now() - oldest > 2 * DAY ? 'never' : null;
+  }
+  return now() - last > 7 * DAY ? 'old' : null;
+}
+async function doExport() {
+  downloadFile('lingobook-' + dayKey() + '.json', JSON.stringify(buildExport()));
+  await setMeta('lastExport', now());
+  toast(t('exported'));
+  rerender();
+}
+function canShareFile() {
+  try { return !!(navigator.canShare && navigator.canShare({ files: [new File(['{}'], 'a.json', { type: 'application/json' })] })); } catch (e) { return false; }
+}
+async function doShare() {
+  const name = 'lingobook-' + dayKey() + '.json';
+  const file = new File([JSON.stringify(buildExport())], name, { type: 'application/json' });
+  try { await navigator.share({ files: [file], title: name }); await setMeta('lastExport', now()); toast(t('exported')); rerender(); } catch (e) { /* cancelled */ }
+}
+async function doImport(file) {
+  let d;
+  try { d = JSON.parse(await file.text()); } catch (e) { toast(t('err_import')); return; }
+  if (!validateImport(d)) { toast(t('err_import')); return; }
+  const choice = await ask({
+    title: t('import_title'),
+    body: t('import_body', { e: d.entries.length, s: d.courses.length, t: d.templates.length }),
+    choices: [{ label: t('import_merge'), value: 'merge', cls: 'primary' }, { label: t('import_replace'), value: 'replace', cls: 'danger' }],
+  });
+  if (!choice) return;
+  if (choice === 'replace') {
+    const ok = await ask({ title: t('import_replace_q'), body: t('import_replace_b'), ok: t('import_replace'), danger: true });
+    if (!ok) return;
+  }
+  await applyImport(d, choice);
+  if (choice === 'replace') { LANG = S.meta.lang || LANG; applyPrefs(); buildShell(); }
+  toast(t('imported'));
+  rerender();
+}
+
+/* ---------------- Entry rows ---------------- */
+function entryStatus(e) {
+  const cards = cardsOfEntry(e);
+  if (!cards.length) return 'none';
+  if (cards.some((c) => cardState(c) === 'due')) return 'due';
+  if (cards.every((c) => cardState(c) === 'new')) return 'new';
+  return 'later';
+}
+function secondaryText(e) {
+  const tpl = idx.tpl[e.tpl];
+  for (let i = 1; i < tpl.fields.length; i++) {
+    const fd = tpl.fields[i];
+    if (fd.type === 'image' || fd.type === 'link') continue;
+    const v = String(e.f[fd.key] || '').trim();
+    if (v) return v.split('\n')[0].replace(/\{\{|\}\}/g, '');
+  }
+  return '';
+}
+function entryRow(e, opts = {}) {
+  const tpl = idx.tpl[e.tpl];
+  if (!tpl) return null;
+  const s0 = (e.sources || []).find((s) => !opts.course || s.course === opts.course) || (e.sources || [])[0];
+  const co = s0 ? idx.course[s0.course] : null;
+  const st = entryStatus(e);
+  const margin = h('div', { class: 'margin' },
+    s0 && s0.lesson !== '' && s0.lesson != null ? h('span', { class: 'm-no' }, String(s0.lesson)) : null,
+    co && !opts.hideSource ? h('span', { class: 'm-src', style: '--sc:' + spineColor(co) }, co.name) : null);
+  return h('div', { class: 'row', role: 'button', tabindex: '0', onclick: () => openEntryView(e.id), onkeydown: (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openEntryView(e.id); } } },
+    margin,
+    h('div', { class: 'row-main' },
+      h('div', { class: 'row-title', dir: 'auto' }, primaryText(e).replace(/\{\{|\}\}/g, '')),
+      secondaryText(e) ? h('div', { class: 'row-sub', dir: 'auto' }, secondaryText(e)) : null,
+      h('div', { class: 'row-meta' },
+        h('span', { class: 'kind' }, L(tpl.name)),
+        (e.tags || []).slice(0, 3).map((x) => h('span', { class: 'chip tag sm' }, x)))),
+    st === 'due' || st === 'new' ? h('span', { class: 'st st-' + st }, st === 'due' ? t('st_due') : t('st_new')) : null);
+}
+
+/* ---------------- Home ---------------- */
+function pageHome() {
+  const root = h('div', { class: 'page' });
+  const cards = allCards();
+  const due = cards.filter((c) => cardState(c) === 'due').length;
+  const nw = cards.filter((c) => cardState(c) === 'new').length;
+  root.append(pageHead(t('nav_home'), fmtDate(Date.now(), { weekday: 'long', day: 'numeric', month: 'long' })));
+
+  if (!S.entries.length) {
+    root.append(emptyState(t('empty_home_t'), t('empty_home_b'), [
+      btn(t('add_first'), 'primary', () => openEntryEditor(), 'plus'),
+      btn(t('add_source_first'), 'ghost', () => openSourceEditor(null, (c) => { if (c) rerender(); }), 'folder'),
+    ]));
+    return root;
+  }
+
+  const bs = backupState();
+  if (bs) {
+    root.append(h('div', { class: 'banner', role: 'note' },
+      h('span', null, icon('shield', 20)),
+      h('p', null, bs === 'never' ? t('backup_never') : t('backup_old')),
+      btn(t('backup_now'), 'sm primary', doExport)));
+  }
+  if (DB.mem) root.append(h('div', { class: 'banner warn', role: 'alert' }, h('p', null, t('mem_warn'))));
+
+  root.append(h('section', { class: 'today ruled', 'aria-label': t('today_page') },
+    h('h2', null, t('today_page')),
+    ledger(t('due_today'), due),
+    ledger(t('new_cards'), nw),
+    ledger(t('streak'), streak()),
+    h('div', { class: 'today-cta' },
+      due + nw > 0
+        ? btn(t('start_review'), 'primary lg', () => { RV.scope = 'all'; RV.val = ''; RV.ignoreDue = false; if (startSession()) location.hash = '#/review'; }, 'cards')
+        : h('p', { class: 'muted' }, t('all_caught_up')))));
+
+  const recent = S.entries.slice().sort((a, b) => (b.created || 0) - (a.created || 0)).slice(0, 6);
+  root.append(h('section', { class: 'block' },
+    h('div', { class: 'block-head' }, h('h2', null, t('recent')), h('a', { href: '#/library', class: 'more' }, t('see_all'), icon('chevron', 16))),
+    h('div', { class: 'list ruled' }, recent.map((e) => entryRow(e)))));
+
+  if (S.courses.length) {
+    const top = S.courses.map((c) => ({ c, n: entriesOfCourse(c.id).length })).sort((a, b) => b.n - a.n).slice(0, 5);
+    root.append(h('section', { class: 'block' },
+      h('div', { class: 'block-head' }, h('h2', null, t('nav_sources')), h('a', { href: '#/sources', class: 'more' }, t('see_all'), icon('chevron', 16))),
+      h('div', { class: 'src-chips' }, top.map(({ c, n }) => h('a', { class: 'src-chip', href: '#/source/' + c.id, style: '--sc:' + spineColor(c) }, h('span', { class: 'sc-n' }, c.name), h('span', { class: 'sc-c' }, String(n)))))));
+  }
+  return root;
+}
+
+/* ---------------- Library ---------------- */
+const LIB = { q: '', tpl: '', course: '', tag: '', status: '', sort: 'new', limit: 60 };
+function pageLibrary() {
+  const root = h('div', { class: 'page' });
+  root.append(pageHead(t('nav_library'), null, btn(t('add_entry'), 'primary', () => openEntryEditor(), 'plus')));
+  if (!S.entries.length) {
+    root.append(emptyState(t('empty_lib_t'), t('empty_lib_b'), [btn(t('add_first'), 'primary', () => openEntryEditor(), 'plus')]));
+    return root;
+  }
+  const listBox = h('div', { class: 'list ruled', id: 'lib-list' });
+  const count = h('p', { class: 'muted count', 'aria-live': 'polite' });
+  function drawList() {
+    const q = norm(LIB.q);
+    let list = S.entries.filter((e) => {
+      if (!idx.tpl[e.tpl]) return false;
+      if (LIB.tpl && e.tpl !== LIB.tpl) return false;
+      if (LIB.course && !(e.sources || []).some((s) => s.course === LIB.course)) return false;
+      if (LIB.tag && !(e.tags || []).includes(LIB.tag)) return false;
+      if (LIB.status && entryStatus(e) !== LIB.status) return false;
+      if (q && !searchText(e).includes(q)) return false;
+      return true;
+    });
+    if (LIB.sort === 'new') list.sort((a, b) => (b.created || 0) - (a.created || 0));
+    else if (LIB.sort === 'old') list.sort((a, b) => (a.created || 0) - (b.created || 0));
+    else list.sort((a, b) => primaryText(a).localeCompare(primaryText(b), undefined, { sensitivity: 'base' }));
+    count.textContent = t('results') + ': ' + list.length;
+    listBox.replaceChildren();
+    if (!list.length) { listBox.append(emptyState(t('no_results'), t('no_results_b'))); return; }
+    list.slice(0, LIB.limit).forEach((e) => listBox.append(entryRow(e)));
+    if (list.length > LIB.limit) listBox.append(h('div', { class: 'more-wrap' }, btn(t('show_more'), 'ghost', () => { LIB.limit += 60; drawList(); })));
+  }
+  const search = h('input', { type: 'search', dir: 'auto', value: LIB.q, placeholder: t('search_ph'), 'aria-label': t('search'), id: 'lib-search',
+    oninput: (e) => { LIB.q = e.target.value; LIB.limit = 60; drawList(); } });
+  const pick = (key, label, opts) => selectEl([{ v: '', l: label }, ...opts], LIB[key], (v) => { LIB[key] = v; LIB.limit = 60; drawList(); }, { 'aria-label': label });
+  root.append(
+    h('div', { class: 'search-box' }, icon('search', 20), search),
+    h('div', { class: 'filters' },
+      pick('tpl', t('f_type'), S.templates.map((x) => ({ v: x.id, l: L(x.name) }))),
+      pick('course', t('nav_sources'), S.courses.slice().sort((a, b) => a.name.localeCompare(b.name)).map((x) => ({ v: x.id, l: x.name }))),
+      pick('tag', t('tags'), allTags().map((x) => ({ v: x, l: x }))),
+      pick('status', t('f_status'), [{ v: 'due', l: t('st_due') }, { v: 'new', l: t('st_new') }])),
+    h('div', { class: 'list-bar' }, count,
+      selectEl([{ v: 'new', l: t('sort_new') }, { v: 'old', l: t('sort_old') }, { v: 'az', l: t('sort_az') }], LIB.sort, (v) => { LIB.sort = v; drawList(); }, { 'aria-label': t('sort') })),
+    listBox);
+  drawList();
+  return root;
+}
+
+/* ---------------- Sources ---------------- */
+function courseStats(c) {
+  const es = entriesOfCourse(c.id);
+  const due = es.reduce((n, e) => n + cardsOfEntry(e).filter((x) => cardState(x) === 'due').length, 0);
+  const last = es.reduce((m, e) => Math.max(m, e.created || 0), c.created || 0);
+  return { n: es.length, due, last };
+}
+function pageSources() {
+  const root = h('div', { class: 'page' });
+  root.append(pageHead(t('nav_sources'), t('sources_sub'), btn(t('new_source'), 'primary', () => openSourceEditor(null, (c) => { if (c) rerender(); }), 'plus')));
+  if (!S.courses.length) {
+    root.append(emptyState(t('empty_src_t'), t('empty_src_b'), [btn(t('new_source'), 'primary', () => openSourceEditor(null, (c) => { if (c) rerender(); }), 'plus')]));
+    return root;
+  }
+  const rows = S.courses.map((c) => ({ c, s: courseStats(c) })).sort((a, b) => b.s.last - a.s.last);
+  root.append(h('div', { class: 'src-grid' }, rows.map(({ c, s }) => h('a', { class: 'src-card', href: '#/source/' + c.id, style: '--sc:' + spineColor(c) },
+    h('span', { class: 'spine', 'aria-hidden': 'true' }),
+    h('div', { class: 'sc-body' },
+      h('div', { class: 'sc-title', dir: 'auto' }, c.name),
+      h('div', { class: 'sc-kind' }, t('kind_' + (c.kind || 'other'))),
+      h('div', { class: 'sc-stats' }, h('span', null, t('entries') + ': ' + s.n), s.due ? h('span', { class: 'st st-due' }, t('st_due') + ': ' + s.due) : null))))));
+  const orphan = S.entries.filter((e) => !(e.sources || []).some((s) => idx.course[s.course])).length;
+  if (orphan) root.append(h('p', { class: 'muted' }, t('no_source_count') + ': ' + orphan));
+  return root;
+}
+function pageSource(id) {
+  const c = idx.course[id];
+  const root = h('div', { class: 'page' });
+  if (!c) { root.append(emptyState(t('not_found'), null, [h('a', { class: 'btn primary', href: '#/sources' }, t('nav_sources'))])); return root; }
+  const es = entriesOfCourse(id);
+  const stats = courseStats(c);
+  root.append(h('a', { class: 'crumb', href: '#/sources' }, icon('back', 18), t('nav_sources')));
+  root.append(h('header', { class: 'src-head', style: '--sc:' + spineColor(c) },
+    h('span', { class: 'spine big', 'aria-hidden': 'true' }),
+    h('div', null,
+      h('h1', { dir: 'auto' }, c.name),
+      h('p', { class: 'sub' }, t('kind_' + (c.kind || 'other')) + (stats.n ? ' - ' + t('entries') + ': ' + stats.n : '')),
+      c.note ? h('p', { class: 'src-note', dir: 'auto' }, c.note) : null,
+      isHttp(c.link) ? h('a', { class: 'src-open', href: c.link, target: '_blank', rel: 'noopener noreferrer' }, icon('link', 16), t('open_source')) : null)));
+  const lastLesson = (() => { const ls = es.flatMap((e) => (e.sources || []).filter((s) => s.course === id).map((s) => s.lesson)).filter((x) => x !== '' && x != null).sort(lessonSort); return ls.length ? ls[ls.length - 1] : ''; })();
+  root.append(h('div', { class: 'actions' },
+    btn(t('add_here'), 'primary', () => openEntryEditor({ course: id, lesson: lastLesson }), 'plus'),
+    btn(t('review_this'), 'ghost', () => { RV.scope = 'source'; RV.val = id; RV.ignoreDue = true; if (startSession()) location.hash = '#/review'; }, 'cards'),
+    btn(t('edit'), 'ghost', () => openSourceEditor(id, (x) => { if (x) rerender(); }), 'edit'),
+    btn(t('delete'), 'ghost danger-t', async () => {
+      const ok = await ask({ title: t('delete_source_q'), body: t('delete_source_b'), ok: t('delete'), danger: true });
+      if (!ok) return;
+      await removeCourse(id);
+      if (S.meta.lastCourse === id) { await setMeta('lastCourse', ''); }
+      toast(t('deleted')); location.hash = '#/sources';
+    }, 'trash')));
+  if (!es.length) { root.append(emptyState(t('empty_src_entries'), null, [])); return root; }
+  const groups = new Map();
+  es.forEach((e) => {
+    const s = (e.sources || []).find((x) => x.course === id);
+    const key = s && s.lesson !== '' && s.lesson != null ? String(s.lesson) : '';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(e);
+  });
+  const keys = [...groups.keys()].filter((k) => k !== '').sort(lessonSort);
+  if (groups.has('')) keys.push('');
+  keys.forEach((k) => {
+    root.append(h('section', { class: 'block' },
+      h('h2', { class: 'lesson-h' }, k === '' ? t('no_lesson') : t('lesson') + ' ' + k),
+      h('div', { class: 'list ruled' }, groups.get(k).sort((a, b) => (a.created || 0) - (b.created || 0)).map((e) => entryRow(e, { course: id, hideSource: true })))));
+  });
+  return root;
+}
+
+/* ---------------- Review ---------------- */
+const RV = { scope: 'all', val: '', ignoreDue: false };
+let R = null;
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function newLimit() { return Math.max(0, parseInt(S.meta.newPerSession, 10) || 20); }
+function buildQueue() {
+  let cards = allCards();
+  if (RV.scope === 'source') cards = cards.filter((c) => (c.e.sources || []).some((s) => s.course === RV.val));
+  if (RV.scope === 'tag') cards = cards.filter((c) => (c.e.tags || []).includes(RV.val));
+  if (RV.scope === 'tpl') cards = cards.filter((c) => c.e.tpl === RV.val);
+  const due = cards.filter((c) => cardState(c) === 'due').sort((a, b) => a.st.due - b.st.due);
+  const nw = shuffle(cards.filter((c) => cardState(c) === 'new'));
+  const later = shuffle(cards.filter((c) => cardState(c) === 'later'));
+  let q = [...due, ...nw.slice(0, newLimit())];
+  if (RV.ignoreDue) q = [...q, ...later, ...nw.slice(newLimit())];
+  return { q: q.slice(0, 100), due: due.length, nw: nw.length, later: later.length };
+}
+function startSession() {
+  const b = buildQueue();
+  if (!b.q.length) { toast(t('nothing_to_review')); return false; }
+  R = { queue: b.q, i: 0, shown: false, tally: { again: 0, hard: 0, good: 0, easy: 0 }, finished: false };
+  return true;
+}
+function pageReview() {
+  if (R && R.finished) return summaryView();
+  if (R) return sessionView();
+  return reviewHome();
+}
+function reviewHome() {
+  const root = h('div', { class: 'page' });
+  root.append(pageHead(t('nav_review'), t('review_sub')));
+  if (!allCards().length) {
+    root.append(emptyState(t('empty_rev_t'), t('empty_rev_b'), [btn(t('add_first'), 'primary', () => openEntryEditor(), 'plus')]));
+    return root;
+  }
+  const valOpts = () => {
+    if (RV.scope === 'source') return S.courses.map((c) => ({ v: c.id, l: c.name }));
+    if (RV.scope === 'tag') return allTags().map((x) => ({ v: x, l: x }));
+    if (RV.scope === 'tpl') return S.templates.map((x) => ({ v: x.id, l: L(x.name) }));
+    return [];
+  };
+  const vo = valOpts();
+  if (RV.scope !== 'all' && !vo.some((o) => o.v === RV.val)) RV.val = vo[0] ? vo[0].v : '';
+  const b = buildQueue();
+  root.append(h('section', { class: 'setup ruled' },
+    h('h2', null, t('what_to_review')),
+    segmented([{ v: 'all', l: t('scope_all') }, { v: 'source', l: t('scope_source') }, { v: 'tag', l: t('scope_tag') }, { v: 'tpl', l: t('scope_tpl') }], RV.scope, (v) => { RV.scope = v; RV.val = ''; rerender(); }, t('what_to_review')),
+    RV.scope !== 'all' ? (vo.length ? selectEl(vo, RV.val, (v) => { RV.val = v; rerender(); }, { 'aria-label': t('what_to_review') }) : h('p', { class: 'muted' }, t('scope_none'))) : null,
+    h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: RV.ignoreDue, onchange: (e) => { RV.ignoreDue = e.target.checked; rerender(); } }), t('include_later')),
+    h('div', { class: 'ledgers' }, ledger(t('due_today'), b.due), ledger(t('new_cards'), b.nw), ledger(t('not_due'), b.later)),
+    h('div', { class: 'today-cta' }, btn(t('start_review') + ' (' + b.q.length + ')', 'primary lg', () => { if (startSession()) rerender(); }, 'cards'))));
+  return root;
+}
+function cardContent(card) {
+  const { e, tpl, face } = card;
+  const F = (k) => tpl.fields.find((x) => x.key === k);
+  let front, back;
+  if (face.kind === 'cloze') {
+    const text = e.f[face.cloze];
+    front = [h('div', { class: 'cloze', dir: 'auto' }, clozeNodes(text, false))];
+    back = [h('div', { class: 'cloze', dir: 'auto' }, clozeNodes(text, true)), ...(face.back || []).map((k) => fieldView(F(k), e.f[k]))];
+  } else {
+    front = (face.front || []).map((k, i) => fieldView(F(k), e.f[k], { big: i === 0, labels: false, mark: i === 0 && F(k) && F(k).type === 'text' }));
+    back = (face.back || []).map((k) => fieldView(F(k), e.f[k]));
+  }
+  return { front: front.filter(Boolean), back: back.filter(Boolean) };
+}
+function sessionView() {
+  const root = h('div', { class: 'page review' });
+  const card = R.queue[R.i];
+  const { front, back } = cardContent(card);
+  const pct = Math.round((R.i / R.queue.length) * 100);
+  root.append(h('div', { class: 'rv-top' },
+    h('button', { class: 'icon-btn', 'aria-label': t('end_session'), onclick: () => { R = null; rerender(); } }, icon('close')),
+    h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(R.queue.length), 'aria-valuenow': String(R.i) }, h('span', { style: 'width:' + pct + '%' })),
+    h('span', { class: 'rv-count' }, (R.i + 1) + ' / ' + R.queue.length)));
+  const sheet = h('div', { class: 'rv-card ruled' + (R.shown ? ' shown' : '') },
+    h('div', { class: 'rv-face' }, L(card.face.name)),
+    h('div', { class: 'rv-front' }, front),
+    R.shown ? h('div', { class: 'rv-back' }, h('hr'), back) : null);
+  root.append(sheet);
+  if (!R.shown) {
+    root.append(h('div', { class: 'rv-actions' }, h('button', { class: 'btn primary lg wide', 'data-autofocus': '', onclick: () => { R.shown = true; rerender(); } }, t('show_answer'), h('kbd', null, 'Space'))));
+  } else {
+    root.append(h('div', { class: 'grades' }, GRADES.map((g, i) => h('button', { class: 'grade g-' + g, onclick: () => grade(g) },
+      h('span', { class: 'g-name' }, t('g_' + g)),
+      h('span', { class: 'g-int' }, intervalLabel(nextDays(card.st, g))),
+      h('kbd', null, String(i + 1))))));
+  }
+  return root;
+}
+async function grade(g) {
+  if (!R || R.finished || R.busy) return;
+  R.busy = true;
+  const card = R.queue[R.i];
+  await applyGrade(card, g);
+  R.tally[g]++;
+  if (g === 'again' && R.queue.length < 150) R.queue.push(card);
+  R.i++; R.shown = false; R.busy = false;
+  if (R.i >= R.queue.length) R.finished = true;
+  rerender();
+}
+function summaryView() {
+  const root = h('div', { class: 'page' });
+  const total = R.tally.again + R.tally.hard + R.tally.good + R.tally.easy;
+  root.append(pageHead(t('session_done'), null));
+  root.append(h('section', { class: 'today ruled' },
+    ledger(t('reviewed'), total), ledger(t('g_again'), R.tally.again), ledger(t('g_hard'), R.tally.hard), ledger(t('g_good'), R.tally.good), ledger(t('g_easy'), R.tally.easy), ledger(t('streak'), streak()),
+    h('div', { class: 'today-cta row-btns' },
+      buildQueue().q.length ? btn(t('review_more'), 'primary', () => { R = null; if (startSession()) rerender(); else rerender(); }, 'cards') : null,
+      btn(t('nav_home'), 'ghost', () => { R = null; location.hash = '#/home'; }))));
+  return root;
+}
+function reviewKey(e) {
+  if (!R || R.finished || !location.hash.startsWith('#/review') || modals.length) return;
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+  if (!R.shown && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); R.shown = true; rerender(); }
+  else if (R.shown && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(GRADES[Number(e.key) - 1]); }
+  else if (R.shown && (e.key === ' ' || e.key === 'Enter') && tag !== 'button') { e.preventDefault(); grade('good'); }
+}
+
+/* ---------------- Templates ---------------- */
+function pageTemplates() {
+  const root = h('div', { class: 'page' });
+  root.append(pageHead(t('nav_templates'), t('templates_sub'), btn(t('new_template'), 'primary', () => openTemplateEditor(), 'plus')));
+  root.append(h('div', { class: 'tpl-list' }, S.templates.map((tp) => {
+    const n = S.entries.filter((e) => e.tpl === tp.id).length;
+    return h('div', { class: 'tpl-card' },
+      h('div', { class: 'tpl-info' },
+        h('h3', { dir: 'auto' }, L(tp.name)),
+        h('p', { class: 'muted', dir: 'auto' }, tp.fields.map((f) => L(f.label)).join(', ')),
+        h('p', { class: 'muted' }, t('entries') + ': ' + n + '   ' + t('cards') + ': ' + facesOf(tp).length)),
+      h('div', { class: 'tpl-actions' },
+        btn(t('edit'), 'ghost sm', () => openTemplateEditor(tp.id), 'edit'),
+        btn(t('duplicate'), 'ghost sm', async () => {
+          const c = JSON.parse(JSON.stringify(tp));
+          c.id = 'tpl-' + uid(); c.builtin = undefined; c.order = Math.max(0, ...S.templates.map((x) => x.order || 0)) + 1;
+          c.name = L(tp.name) + ' ' + t('copy_suffix');
+          c.faces = (c.faces || []).map((f) => Object.assign({}, f, { id: 'fc' + uid() }));
+          await saveTemplate(c); toast(t('saved')); rerender();
+        }, 'copy'),
+        btn(t('add_entry'), 'ghost sm', () => openEntryEditor({ tpl: tp.id }), 'plus')));
+  })));
+  const missing = defaultTemplates().filter((d) => !idx.tpl[d.id]);
+  if (missing.length) root.append(h('div', { class: 'actions' }, btn(t('restore_builtin') + ' (' + missing.length + ')', 'ghost', async () => { for (const m of missing) await saveTemplate(m); toast(t('saved')); rerender(); }, 'plus')));
+  return root;
+}
+
+/* ---------------- Settings ---------------- */
+let installPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; if (location.hash.startsWith('#/settings')) rerender(); });
+function pageSettings() {
+  const root = h('div', { class: 'page narrow' });
+  root.append(pageHead(t('nav_settings')));
+  const sec = (title, ...kids) => h('section', { class: 'set' }, h('h2', null, title), ...kids);
+  const row = (label, ctl, hint) => h('div', { class: 'set-row' }, h('div', { class: 'set-l' }, h('span', null, label), hint ? h('span', { class: 'fld-h' }, hint) : null), h('div', { class: 'set-c' }, ctl));
+
+  root.append(sec(t('set_look'),
+    row(t('language'), segmented([{ v: 'ar', l: 'العربية' }, { v: 'en', l: 'English' }], LANG, (v) => setLang(v), t('language'))),
+    row(t('theme'), segmented([{ v: 'auto', l: t('theme_auto') }, { v: 'light', l: t('theme_light') }, { v: 'dark', l: t('theme_dark') }], S.meta.theme || 'auto', (v) => setTheme(v), t('theme'))),
+    row(t('voice'), segmented([{ v: 'en-US', l: 'US' }, { v: 'en-GB', l: 'UK' }], S.meta.voice || 'en-US', async (v) => { await setMeta('voice', v); rerender(); speak('Hello'); }, t('voice')), t('voice_h'))));
+
+  root.append(sec(t('set_review'),
+    row(t('new_per_session'), h('input', { type: 'number', min: '0', max: '200', class: 'in-num', value: String(newLimit()), 'aria-label': t('new_per_session'),
+      onchange: async (e) => { const v = Math.max(0, Math.min(200, parseInt(e.target.value, 10) || 0)); e.target.value = String(v); await setMeta('newPerSession', v); } }), t('new_per_session_h'))));
+
+  const storageLine = h('p', { class: 'muted', id: 'storage-line' }, '...');
+  root.append(sec(t('set_data'),
+    h('p', { class: 'set-p' }, t('data_local')),
+    storageLine,
+    h('p', { class: 'muted' }, S.meta.lastExport ? t('last_backup', { d: fmtDate(S.meta.lastExport, { day: 'numeric', month: 'long', year: 'numeric' }), r: relDay(S.meta.lastExport) }) : t('never_backed_up')),
+    h('div', { class: 'actions' },
+      btn(t('export'), 'primary', doExport, 'download'),
+      canShareFile() ? btn(t('share_backup'), 'ghost', doShare, 'share') : null,
+      h('label', { class: 'btn ghost file-btn' }, icon('upload', 18), t('import'),
+        h('input', { type: 'file', accept: '.json,application/json', class: 'sr-only', onchange: (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) doImport(f); } })))));
+  (async () => {
+    try {
+      const persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : false;
+      const est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null;
+      const mb = est && est.usage != null ? (est.usage / 1048576).toFixed(1) : null;
+      const line = $('#storage-line');
+      if (!line) return;
+      line.textContent = (DB.mem ? t('storage_mem') : (persisted ? t('storage_protected') : t('storage_normal'))) + (mb ? ' - ' + mb + ' MB' : '');
+      if (!persisted && !DB.mem && navigator.storage && navigator.storage.persist) {
+        line.after(h('div', { class: 'actions' }, btn(t('protect_storage'), 'ghost sm', async () => { const ok = await navigator.storage.persist(); toast(ok ? t('protected_ok') : t('protected_no')); rerender(); }, 'shield')));
+      }
+    } catch (e) { /* ignore */ }
+  })();
+
+  const isStandalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (!isStandalone) {
+    root.append(sec(t('set_install'),
+      h('p', { class: 'set-p' }, t('install_b')),
+      installPrompt ? h('div', { class: 'actions' }, btn(t('install'), 'primary', async () => { installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; rerender(); }, 'download')) : h('p', { class: 'muted' }, t('install_manual'))));
+  }
+
+  root.append(sec(t('set_danger'),
+    h('div', { class: 'actions' }, btn(t('erase_all'), 'ghost danger-t', async () => {
+      const a = await ask({ title: t('erase_q'), body: t('erase_b'), ok: t('continue'), danger: true });
+      if (!a) return;
+      const b = await ask({ title: t('erase_q2'), body: t('erase_b2'), ok: t('erase_all'), danger: true });
+      if (!b) return;
+      for (const s of ['entries', 'templates', 'courses', 'log', 'meta']) await DB.clear(s);
+      try { localStorage.removeItem('lb_lang'); localStorage.removeItem('lb_theme'); } catch (e) { /* ignore */ }
+      location.hash = '#/home'; location.reload();
+    }, 'trash'))));
+  root.append(h('p', { class: 'muted foot' }, APP_NAME[LANG] + ' v' + APP_VERSION));
+  return root;
+}
+const APP_VERSION = '1.0';
+
+'use strict';
+/* ============================================================
+   App shell, routing, preferences, boot
+   ============================================================ */
+
+const NAV = [
+  { id: 'home', ico: 'home', key: 'nav_home' },
+  { id: 'library', ico: 'library', key: 'nav_library' },
+  { id: 'sources', ico: 'folder', key: 'nav_sources' },
+  { id: 'review', ico: 'cards', key: 'nav_review' },
+  { id: 'templates', ico: 'grid', key: 'nav_templates' },
+  { id: 'settings', ico: 'gear', key: 'nav_settings' },
+];
+
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+
+function applyPrefs() {
+  const root = document.documentElement;
+  root.lang = LANG;
+  root.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  const theme = S.meta.theme || lsGet('lb_theme') || 'auto';
+  root.dataset.theme = theme;
+  document.title = APP_NAME[LANG];
+  const dark = theme === 'dark' || (theme === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.setAttribute('content', dark ? '#0c1020' : '#f4f6fb');
+}
+async function setLang(l) {
+  LANG = l;
+  lsSet('lb_lang', l);
+  await setMeta('lang', l);
+  applyPrefs();
+  buildShell();
+  renderView();
+}
+async function setTheme(v) {
+  lsSet('lb_theme', v);
+  await setMeta('theme', v);
+  applyPrefs();
+  renderView();
+}
+
+/* ---------------- Shell ---------------- */
+function navLink(n, cls) {
+  return h('a', { href: '#/' + n.id, class: cls, 'data-nav': n.id },
+    icon(n.ico, 22), h('span', { class: 'nav-t' }, t(n.key)), n.id === 'review' ? h('span', { class: 'badge', id: 'due-badge-' + cls.split(' ')[0], hidden: '' }) : null);
+}
+function buildShell() {
+  const app = $('#app');
+  app.replaceChildren();
+  const rail = h('nav', { class: 'rail', 'aria-label': t('menu') },
+    h('a', { class: 'brand', href: '#/home' }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }), h('span', { class: 'brand-t' }, APP_NAME[LANG])),
+    h('button', { class: 'btn primary wide add-main', type: 'button', onclick: () => openEntryEditor() }, icon('plus', 20), t('add_entry'), h('kbd', null, 'N')),
+    h('div', { class: 'rail-nav' }, NAV.map((n) => navLink(n, 'rail-link'))));
+  const top = h('header', { class: 'topbar' },
+    h('a', { class: 'brand', href: '#/home' }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }), h('span', { class: 'brand-t' }, APP_NAME[LANG])),
+    h('a', { href: '#/templates', class: 'icon-btn', 'aria-label': t('nav_templates'), 'data-nav': 'templates' }, icon('grid')),
+    h('a', { href: '#/settings', class: 'icon-btn', 'aria-label': t('nav_settings'), 'data-nav': 'settings' }, icon('gear')));
+  const tabs = h('nav', { class: 'tabbar', 'aria-label': t('menu') },
+    ['home', 'library'].map((id) => navLink(NAV.find((x) => x.id === id), 'tab')),
+    h('button', { class: 'tab-add', type: 'button', 'aria-label': t('add_entry'), onclick: () => openEntryEditor() }, icon('plus', 28)),
+    ['sources', 'review'].map((id) => navLink(NAV.find((x) => x.id === id), 'tab')));
+  app.append(rail, h('div', { class: 'content' }, top, h('main', { id: 'view', tabindex: '-1' })), tabs, h('div', { id: 'toasts', 'aria-live': 'polite' }));
+}
+function updateNav(route) {
+  const key = route === 'source' ? 'sources' : route;
+  document.querySelectorAll('[data-nav]').forEach((a) => {
+    const on = a.getAttribute('data-nav') === key;
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  const due = allCards().filter((c) => cardState(c) === 'due').length;
+  document.querySelectorAll('.badge').forEach((b) => { b.textContent = due > 99 ? '99+' : String(due); b.hidden = due === 0; });
+}
+
+/* ---------------- Routing ---------------- */
+function currentRoute() {
+  const parts = location.hash.replace(/^#\/?/, '').split('/');
+  return { name: parts[0] || 'home', arg: parts[1] ? decodeURIComponent(parts[1]) : '' };
+}
+let lastRoute = '';
+function renderView() {
+  const view = $('#view');
+  if (!view) return;
+  const { name, arg } = currentRoute();
+  let page;
+  switch (name) {
+    case 'library': page = pageLibrary(); break;
+    case 'sources': page = pageSources(); break;
+    case 'source': page = pageSource(arg); break;
+    case 'review': page = pageReview(); break;
+    case 'templates': page = pageTemplates(); break;
+    case 'settings': page = pageSettings(); break;
+    default: page = pageHome();
+  }
+  const scrollY = window.scrollY;
+  const searchFocused = document.activeElement && document.activeElement.id === 'lib-search';
+  const caret = searchFocused ? document.activeElement.selectionStart : 0;
+  view.replaceChildren(page);
+  if (name !== lastRoute) { window.scrollTo(0, 0); view.focus({ preventScroll: true }); } else { window.scrollTo(0, scrollY); }
+  if (searchFocused) { const s = $('#lib-search'); if (s) { s.focus(); try { s.setSelectionRange(caret, caret); } catch (e) { /* ignore */ } } }
+  const focusEl = page.querySelector('[data-autofocus]');
+  if (focusEl && name === 'review') focusEl.focus({ preventScroll: true });
+  lastRoute = name;
+  updateNav(name);
+}
+rerender = renderView;
+afterChange = renderView;
+window.addEventListener('hashchange', renderView);
+
+document.addEventListener('keydown', (e) => {
+  reviewKey(e);
+  if (modals.length || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
+  if (e.key === 'n' || e.key === 'N' || e.key === 'ى') { e.preventDefault(); openEntryEditor(); }
+  else if (e.key === '/' ) { const s = $('#lib-search'); if (s) { e.preventDefault(); s.focus(); } }
+});
+
+/* ---------------- Service worker ---------------- */
+function registerSW() {
+  if (!('serviceWorker' in navigator)) return;
+  if (!(location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) return;
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController) toast(t('update_ready'), { label: t('reload'), fn: () => location.reload() });
+  });
+}
+
+/* ---------------- Boot ---------------- */
+async function boot() {
+  LANG = lsGet('lb_lang') === 'en' ? 'en' : 'ar';
+  await DB.open();
+  await loadAll();
+  await seedIfNeeded();
+  if (S.meta.lang) LANG = S.meta.lang;
+  else { await setMeta('lang', LANG); }
+  if (S.meta.theme) lsSet('lb_theme', S.meta.theme);
+  lsSet('lb_lang', LANG);
+  applyPrefs();
+  buildShell();
+  renderView();
+  registerSW();
+  if ('speechSynthesis' in window) { try { speechSynthesis.getVoices(); } catch (e) { /* ignore */ } }
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', applyPrefs);
+  }
+  document.documentElement.classList.add('ready');
+}
+boot().catch((err) => {
+  console.error(err);
+  const app = document.getElementById('app');
+  if (app) app.textContent = 'Error: ' + (err && err.message ? err.message : err);
+});
+
+</script>
+</body>
+</html>
